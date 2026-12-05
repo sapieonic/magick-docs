@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Samarthya Health Review</title>
+  <meta name="description" content="Lists, console use, and a WhatsApp setup attempt for Samarthya over 28 Nov to 5 Dec 2026.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232a78d6'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='white' font-family='system-ui' font-size='16' font-weight='700'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+    :root {
+      --plane:#f4f6f5;
+      --surface:#ffffff;
+      --surface-2:#fafbfa;
+      --ink:#0d1211;
+      --ink-2:#555e5b;
+      --ink-3:#7f8a87;
+      --rule:#e2e6e4;
+      --rule-strong:#c8cfcc;
+      --grid:#e8ebe9;
+      --accent:#2a78d6;
+      --cat-blue:#2a78d6;
+      --cat-orange:#eb6834;
+      --cat-aqua:#1baf7a;
+      --good:#0ca30c;
+      --warning:#fab219;
+      --serious:#ec835a;
+      --critical:#d03b3b;
+      --good-text:#0ca30c;
+      --warning-text:#8a6000;
+      --serious-text:#a94f26;
+      --critical-text:#d03b3b;
+      --shadow: 0 1px 0 rgba(13,18,17,.04);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --plane:#0e1211;
+        --surface:#181c1b;
+        --surface-2:#1d2221;
+        --ink:#f1f4f3;
+        --ink-2:#a6b0ac;
+        --ink-3:#7f8a87;
+        --rule:#272d2b;
+        --rule-strong:#39413e;
+        --grid:#242a28;
+        --accent:#3987e5;
+        --cat-blue:#3987e5;
+        --cat-orange:#d95926;
+        --cat-aqua:#199e70;
+        --good-text:#0ca30c;
+        --warning-text:#fab219;
+        --serious-text:#ec835a;
+        --critical-text:#d03b3b;
+        --shadow: 0 1px 0 rgba(0,0,0,.35);
+      }
+    }
+    :root[data-theme="dark"] {
+      --plane:#0e1211;
+      --surface:#181c1b;
+      --surface-2:#1d2221;
+      --ink:#f1f4f3;
+      --ink-2:#a6b0ac;
+      --ink-3:#7f8a87;
+      --rule:#272d2b;
+      --rule-strong:#39413e;
+      --grid:#242a28;
+      --accent:#3987e5;
+      --cat-blue:#3987e5;
+      --cat-orange:#d95926;
+      --cat-aqua:#199e70;
+      --good-text:#0ca30c;
+      --warning-text:#fab219;
+      --serious-text:#ec835a;
+      --critical-text:#d03b3b;
+      --shadow: 0 1px 0 rgba(0,0,0,.35);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--plane);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 32px 24px 80px; }
+    .prose { max-width: 68ch; }
+    .mono, .eyebrow, .chip, .evidence, th, .idchip, .tick, .delta, .fid, .tldate, .rn {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    }
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      font-size: 11px;
+      color: var(--ink-3);
+      margin: 0 0 8px;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      letter-spacing: -.032em;
+      line-height: 1.1;
+      margin: 0 0 12px;
+      font-weight: 650;
+    }
+    h2 {
+      font-size: 1.35rem;
+      letter-spacing: -.02em;
+      margin: 0 0 8px;
+      font-weight: 650;
+    }
+    h3 { font-size: 1rem; margin: 0 0 6px; font-weight: 650; }
+    p { margin: 0 0 12px; }
+    a { color: var(--accent); }
+    .mast {
+      display: flex; justify-content: space-between; gap: 24px; align-items: flex-start;
+      margin-bottom: 28px;
+    }
+    .thesis { color: var(--ink-2); font-size: 1.05rem; max-width: 68ch; }
+    .tools { display: flex; gap: 8px; flex-shrink: 0; }
+    button.theme {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      border-radius: 8px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font: inherit;
+      font-size: 13px;
+    }
+    .idrow { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
+    .idchip {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      letter-spacing: .04em;
+      color: var(--ink-2);
+      font-variant-numeric: tabular-nums;
+    }
+    .meta { font-size: 12px; color: var(--ink-3); margin-top: 8px; }
+    .rail {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 28px 0 40px;
+    }
+    .vcell {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 16px 16px 14px;
+      box-shadow: var(--shadow);
+    }
+    .vtop { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .vstate {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      font-size: 11px;
+    }
+    .vlabel { font-size: 13px; color: var(--ink-3); margin-bottom: 6px; }
+    .vnote { font-size: 13.5px; color: var(--ink-2); margin: 0; line-height: 1.45; }
+    section { margin: 48px 0; }
+    .sec-head { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 16px; }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+      gap: 12px;
+      margin: 20px 0 28px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .kpi .val {
+      font-size: 1.85rem;
+      font-weight: 650;
+      letter-spacing: -.03em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .kpi .val.word { font-size: 1.45rem; letter-spacing: -.02em; }
+    .kpi .cap { font-size: 12.5px; color: var(--ink-3); margin-top: 6px; }
+    .delta {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-top: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .delta.good { color: var(--good-text); }
+    .delta.bad { color: var(--serious-text); }
+    .delta.flat { color: var(--ink-3); }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 18px 18px 12px;
+      margin: 16px 0;
+    }
+    .panel h3 { color: var(--ink); }
+    .sub { font-size: 13px; color: var(--ink-3); margin: 0 0 12px; }
+    .chart { width: 100%; height: 280px; display: block; }
+    .chart.short { height: 240px; }
+    .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--ink-2); margin: 8px 0 0; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 13.5px; }
+    th {
+      text-align: left;
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      font-size: 10.5px;
+      color: var(--ink-3);
+      font-weight: 500;
+      border-bottom: 1px solid var(--rule-strong);
+      padding: 8px 10px;
+    }
+    td { padding: 8px 10px; border-bottom: 1px solid var(--rule); }
+    td.n, th.n { text-align: right; }
+    tr:hover td { background: var(--surface-2); }
+    .findings { display: flex; flex-direction: column; gap: 12px; }
+    .finding {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 16px 18px 14px 18px;
+      border-left: 4px solid var(--rule-strong);
+    }
+    .finding.critical { border-left-color: var(--critical); }
+    .finding.degraded { border-left-color: var(--serious); }
+    .finding.friction { border-left-color: var(--warning); }
+    .finding.noise { border-left-color: var(--ink-3); }
+    .finding.verify { border-left-color: var(--accent); }
+    .fhead { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+    .fid { font-size: 12px; letter-spacing: .08em; color: var(--ink-2); }
+    .chip {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      border-radius: 999px;
+      padding: 3px 8px;
+      border: 1px solid var(--rule);
+      color: var(--ink-2);
+    }
+    .chip.sev-critical { color: var(--critical-text); border-color: var(--critical); }
+    .chip.sev-degraded { color: var(--serious-text); border-color: var(--serious); }
+    .chip.sev-friction { color: var(--warning-text); border-color: var(--warning); }
+    .chip.sev-noise { color: var(--ink-3); }
+    .chip.sev-verify { color: var(--accent); border-color: var(--accent); }
+    .chip.live { color: var(--serious-text); }
+    .chip.resolved { color: var(--good-text); }
+    .fix {
+      background: var(--surface-2);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 14px;
+      margin: 10px 0;
+    }
+    .fix b { font-weight: 650; }
+    .evidence {
+      font-size: 11.5px;
+      color: var(--ink-3);
+      margin: 8px 0 0;
+      word-break: break-word;
+    }
+    .tl { list-style: none; margin: 0; padding: 0; }
+    .tl li {
+      display: grid;
+      grid-template-columns: 92px 16px 1fr;
+      gap: 12px;
+      padding: 0 0 18px;
+    }
+    .tldate {
+      font-size: 11.5px;
+      color: var(--ink-3);
+      text-align: right;
+      padding-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .tldotwrap { position: relative; }
+    .tldotwrap:before {
+      content: "";
+      position: absolute;
+      left: 6px; top: 10px; bottom: -18px;
+      width: 1px;
+      background: var(--rule-strong);
+    }
+    .tl li:last-child .tldotwrap:before { display: none; }
+    .tldot {
+      width: 13px; height: 13px; border-radius: 50%;
+      background: var(--surface);
+      border: 2px solid var(--ink-3);
+      position: relative; z-index: 1; margin-top: 4px;
+    }
+    .tldot.good { border-color: var(--good); }
+    .tldot.warn { border-color: var(--warning); }
+    .tldot.serious { border-color: var(--serious); }
+    .tldot.bad { border-color: var(--critical); }
+    .tldot.accent { border-color: var(--accent); }
+    .recs { display: flex; flex-direction: column; gap: 10px; }
+    .rec {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 12px;
+    }
+    .rn { font-size: 13px; color: var(--accent); font-weight: 650; }
+    .owner { font-size: 12.5px; color: var(--ink-3); margin-top: 4px; }
+    details.appendix {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-top: 16px;
+    }
+    details.appendix summary { cursor: pointer; font-weight: 650; }
+    .tip {
+      position: absolute;
+      pointer-events: none;
+      background: var(--ink);
+      color: var(--plane);
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      transform: translate(-50%, -130%);
+      display: none;
+      z-index: 5;
+      font-variant-numeric: tabular-nums;
+    }
+    .method li { margin-bottom: 6px; }
+    .scroll { overflow-x: auto; }
+    .held { font-size: 14px; color: var(--ink-2); }
+    @media (max-width: 860px) {
+      .rail { grid-template-columns: 1fr 1fr; }
+      .mast { flex-direction: column; }
+      .tl li { grid-template-columns: 72px 16px 1fr; }
+    }
+    @media (max-width: 560px) {
+      .rail { grid-template-columns: 1fr; }
+    }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="mast">
+      <div>
+        <p class="eyebrow">Customer health review &#183; dedicated</p>
+        <h1>Samarthya</h1>
+        <p class="thesis">34,277 names went out on 14 lists, and four people were in the console, up from two. Connect rate is unscored: the call tape has been dark for 57 days. MoneyView tried to save a personal WhatsApp connection five times and the platform rejected every save, including one at 02:46 UTC this morning.</p>
+        <div class="idrow">
+          <span class="idchip">tenant ee122920-8af6-4c0d-af1a-3bf4d93c1414</span>
+          <span class="idchip">Samarthya&#8217;s Organization</span>
+          <span class="idchip">172 days on platform</span>
+          <span class="idchip">created 2026-06-16</span>
+          <span class="idchip">dedicated</span>
+        </div>
+        <p class="meta mono">window 2026-11-28 04:34 UTC &#8594; 2026-12-05 04:34 UTC &#183; PostHog, 7 days &#183; Loki not read &#183; eighteenth weekly run</p>
+      </div>
+      <div class="tools">
+        <button class="theme" type="button" id="themeBtn" aria-label="Toggle color theme">Theme</button>
+      </div>
+    </header>
+
+    <div class="rail" aria-label="Component verdicts">
+      <div class="vcell">
+        <div class="vtop"><span class="dot" style="background:var(--critical)"></span><span class="vstate" style="color:var(--critical-text)">Unscored</span></div>
+        <div class="vlabel">Voice</div>
+        <p class="vnote">14 lists, 34,277 names. call_completed is 0 here and 0 for every tenant. Connect, talk time, and pipeline are not numbers this week.</p>
+      </div>
+      <div class="vcell">
+        <div class="vtop"><span class="dot" style="background:var(--warning)"></span><span class="vstate" style="color:var(--warning-text)">Noisy</span></div>
+        <div class="vlabel">Platform</div>
+        <p class="vnote">No 500, 502, 429, or 403 in the console. 149 of 165 API errors are empty call threads. Six 400s are real: five WhatsApp saves and one upload that was retried.</p>
+      </div>
+      <div class="vcell">
+        <div class="vtop"><span class="dot" style="background:var(--serious)"></span><span class="vstate" style="color:var(--serious-text)">Blocked</span></div>
+        <div class="vlabel">Automations &amp; integrations</div>
+        <p class="vnote">Personal WhatsApp on MoneyView failed 5 of 5, last at 02:46 UTC today. Message dispatch events are still absent for every tenant, so delivery is unscored.</p>
+      </div>
+      <div class="vcell">
+        <div class="vtop"><span class="dot" style="background:var(--warning)"></span><span class="vstate" style="color:var(--warning-text)">Friction</span></div>
+        <div class="vlabel">Console</div>
+        <p class="vnote">Four people, 37 sessions, 143 pageviews. They launched the lists. broadcasts/new and calls/new still collect far more dead clicks than views.</p>
+      </div>
+    </div>
+
+    <section id="s01">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">01 &#183; Where they stand</p>
+          <h2>The lists went out, and more people showed up.</h2>
+        </div>
+      </div>
+      <p class="prose">172 days on the platform, since 16 Jun 2026. This week&#8217;s safe volume is the launch event: 14 campaigns, 34,277 recipients, up from 12 launches and 30,895 names in the prior week. Meesho BOT placed 17,926 of them, including one list of 9,467 on Thursday. (DPD 4) Meesho_BOT_NOV placed 8,186, all on Monday. IVR placed one static list of 4,447. MoneyView placed 3,718, then spent Thursday and this morning trying to connect WhatsApp. Four distinct people opened the console, against two last week. All four were in on Thursday.</p>
+      <div class="kpis">
+        <div class="kpi"><div class="val">34,277</div><div class="cap">Names on launched lists</div><div class="delta good">30,895 prior week</div></div>
+        <div class="kpi"><div class="val">14</div><div class="cap">Campaigns launched</div><div class="delta good">12 prior week</div></div>
+        <div class="kpi"><div class="val word">Unscored</div><div class="cap">Connect rate, tape off since 9 Oct</div><div class="delta flat">57 days &#183; leave 36.4% in that week</div></div>
+        <div class="kpi"><div class="val">4</div><div class="cap">Console people</div><div class="delta good">2 prior week &#183; 37 sessions</div></div>
+        <div class="kpi"><div class="val">165</div><div class="cap">Console API errors</div><div class="delta bad">40 prior week &#183; 149 are thread 404s</div></div>
+        <div class="kpi"><div class="val">5 / 5</div><div class="cap">Personal WhatsApp saves rejected</div><div class="delta bad">last 5 Dec 02:46 UTC</div></div>
+      </div>
+      <p class="prose">The good week is specific. 21 of 22 contact-list uploads succeeded, and the one miss, a MoneyView file, succeeded on the retry three and a half minutes later. IVR&#8217;s static list went out with a clean upload and zero API errors on that account. No invite was attempted, and no feature returned 403. The part an account owner cannot defend is the call itself: completed, connected, failed, talk time, and credit settlement are all unmeasured.</p>
+    </section>
+
+    <section id="s02">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">02 &#183; Voice reliability</p>
+          <h2>List size is the only voice number that is safe to brief.</h2>
+        </div>
+      </div>
+      <p class="prose">call_completed, call_initiated, call_analyzed, and inbound_call_resolved are absent for this tenant and for every tenant in the seven days. The same is true of credit_reserved, credit_released, and credit_settled. A 30-day baseline of credit_settled returned zero rows for every tenant. That is an instrumentation gap, carried since 9 Oct, and it is not a billing leak. Brief 34,277 as names loaded onto a campaign. It is the recipient_count on campaign_launched. It is not dials, connects, or minutes.</p>
+      <div class="panel">
+        <h3>Names launched, by day</h3>
+        <p class="sub">Blue is AI lists. Orange is the one static list. The charts are separate because a day with 14,361 names and a day with 47 API errors cannot share an axis. 28 Nov, 29 Nov, and 5 Dec have no launches. 5 Dec still has one API error, the WhatsApp save at 02:46 UTC. Missing days are drawn as zero.</p>
+        <div style="position:relative">
+          <svg class="chart" id="chartLists" viewBox="0 0 1040 280" role="img" aria-label="Daily launched recipients, AI and static"></svg>
+          <div class="tip" id="tipLists"></div>
+        </div>
+        <p class="legend"><span><i style="background:var(--cat-blue)"></i>AI recipients</span><span><i style="background:var(--cat-orange)"></i>Static recipients</span></p>
+      </div>
+      <div class="panel">
+        <h3>Console API errors, same days</h3>
+        <p class="sub">Same dates, own scale. These are api_error events. The peak is Monday, 47. Saturday morning is the single WhatsApp 400. A quieter bar is a quieter console, not proof the thread 404 is fixed.</p>
+        <div style="position:relative">
+          <svg class="chart short" id="chartErr" viewBox="0 0 1040 240" role="img" aria-label="Daily console API errors"></svg>
+          <div class="tip" id="tipErr"></div>
+        </div>
+        <p class="legend"><span><i style="background:var(--accent)"></i>api_error</span></p>
+      </div>
+      <div class="panel">
+        <h3>Who launched</h3>
+        <div class="scroll">
+        <table>
+          <thead>
+            <tr><th>Account</th><th>Id</th><th class="n">Launches</th><th class="n">Names</th><th class="n">Uploads</th><th class="n">Pageviews</th><th class="n">API errors</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Meesho BOT</td><td class="mono">5b2b6fdb</td><td class="n">7</td><td class="n">17,926</td><td class="n">11 / 11</td><td class="n">43</td><td class="n">79</td></tr>
+            <tr><td>(DPD 4) Meesho_BOT_NOV</td><td class="mono">e68b6f80</td><td class="n">3</td><td class="n">8,186</td><td class="n">5 / 5</td><td class="n">29</td><td class="n">13</td></tr>
+            <tr><td>IVR</td><td class="mono">b10da93c</td><td class="n">1</td><td class="n">4,447</td><td class="n">1 / 1</td><td class="n">6</td><td class="n">0</td></tr>
+            <tr><td>MoneyView BOT</td><td class="mono">a112657e</td><td class="n">3</td><td class="n">3,718</td><td class="n">2 / 3, then retry</td><td class="n">17</td><td class="n">47</td></tr>
+            <tr><td>(DPD 1) Meesho Bot_NOV</td><td class="mono">05ff00e4</td><td class="n">0</td><td class="n">0</td><td class="n">2 / 2</td><td class="n">32</td><td class="n">19</td></tr>
+            <tr><td>IDFC BOT</td><td class="mono">7ae6179b</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">6</td><td class="n">7</td></tr>
+            <tr><td>Meesho IVR</td><td class="mono">6d2b04eb</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">4</td><td class="n">0</td></tr>
+            <tr><td>Hero BOT</td><td class="mono">b2e1f9e9</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">3</td><td class="n">0</td></tr>
+            <tr><td>Default</td><td class="mono">b2bd2428</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">3</td><td class="n">0</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="sub">IVR is the only static launch (voice_mode smart, type static). Every other launch is type ai, voice_mode default. MoneyView&#8217;s 3,718 includes a one-person manual launch. Bot_NOV uploaded on 30 Nov and 2 Dec and launched nothing. Display names are unchanged. A second Default group, e83abf36, sent two group-identify events on 30 Nov and no pageview.</p>
+      </div>
+      <div class="panel">
+        <h3>Each launch</h3>
+        <div class="scroll">
+        <table>
+          <thead><tr><th>When (UTC)</th><th>Account</th><th>Mode</th><th>Source</th><th class="n">Names</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">30 Nov 06:23</td><td>Meesho BOT</td><td>AI</td><td>contact list</td><td class="n">1,728</td></tr>
+            <tr><td class="mono">30 Nov 07:12</td><td>(DPD 4) Meesho_BOT_NOV</td><td>AI</td><td>contact list</td><td class="n">2,564</td></tr>
+            <tr><td class="mono">30 Nov 08:29</td><td>(DPD 4) Meesho_BOT_NOV</td><td>AI</td><td>contact list</td><td class="n">2,529</td></tr>
+            <tr><td class="mono">30 Nov 09:23</td><td>IVR</td><td>Static</td><td>contact list</td><td class="n">4,447</td></tr>
+            <tr><td class="mono">30 Nov 10:25</td><td>(DPD 4) Meesho_BOT_NOV</td><td>AI</td><td>contact list</td><td class="n">3,093</td></tr>
+            <tr><td class="mono">1 Dec 07:37</td><td>Meesho BOT</td><td>AI</td><td>contact list</td><td class="n">1,667</td></tr>
+            <tr><td class="mono">2 Dec 05:08</td><td>Meesho BOT</td><td>AI</td><td>contact list</td><td class="n">1,604</td></tr>
+            <tr><td class="mono">2 Dec 05:59</td><td>Meesho BOT</td><td>AI</td><td>contact list</td><td class="n">1,554</td></tr>
+            <tr><td class="mono">2 Dec 07:03</td><td>Meesho BOT</td><td>AI</td><td>contact list</td><td class="n">1,470</td></tr>
+            <tr><td class="mono">2 Dec 08:45</td><td>MoneyView BOT</td><td>AI</td><td>contact list</td><td class="n">264</td></tr>
+            <tr><td class="mono">2 Dec 09:04</td><td>Meesho BOT</td><td>AI</td><td>contact list</td><td class="n">436</td></tr>
+            <tr><td class="mono">3 Dec 09:46</td><td>MoneyView BOT</td><td>AI</td><td>manual</td><td class="n">1</td></tr>
+            <tr><td class="mono">3 Dec 10:03</td><td>MoneyView BOT</td><td>AI</td><td>contact list</td><td class="n">3,453</td></tr>
+            <tr><td class="mono">4 Dec 08:15</td><td>Meesho BOT</td><td>AI</td><td>contact list</td><td class="n">9,467</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="sub">Monday is the heavy day: 14,361 names across five lists. Thursday is one Meesho list, 9,467, the largest single launch. Direction, provider, connect, and talk time have no rows. The last scored connect rate in the ledger is 36.4% for 3&#8211;9 Oct. Quote it only for that week.</p>
+      </div>
+      <details class="appendix">
+        <summary>Daily table, the chart&#8217;s numbers</summary>
+        <div class="scroll">
+        <table>
+          <thead>
+            <tr><th>Day</th><th class="n">AI names</th><th class="n">Static</th><th class="n">Launches</th><th class="n">API errors</th><th class="n">Pageviews</th><th class="n">People</th><th class="n">Sessions</th><th class="n">Dead</th><th class="n">Rage</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Sat 28 Nov</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+            <tr><td>Sun 29 Nov</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+            <tr><td>Mon 30 Nov</td><td class="n">9,914</td><td class="n">4,447</td><td class="n">5</td><td class="n">32</td><td class="n">45</td><td class="n">3</td><td class="n">9</td><td class="n">56</td><td class="n">8</td></tr>
+            <tr><td>Tue 1 Dec</td><td class="n">1,667</td><td class="n">0</td><td class="n">1</td><td class="n">47</td><td class="n">36</td><td class="n">2</td><td class="n">7</td><td class="n">32</td><td class="n">13</td></tr>
+            <tr><td>Wed 2 Dec</td><td class="n">5,328</td><td class="n">0</td><td class="n">5</td><td class="n">30</td><td class="n">22</td><td class="n">2</td><td class="n">7</td><td class="n">12</td><td class="n">2</td></tr>
+            <tr><td>Thu 3 Dec</td><td class="n">3,454</td><td class="n">0</td><td class="n">2</td><td class="n">41</td><td class="n">5</td><td class="n">1</td><td class="n">3</td><td class="n">11</td><td class="n">4</td></tr>
+            <tr><td>Fri 4 Dec</td><td class="n">9,467</td><td class="n">0</td><td class="n">1</td><td class="n">14</td><td class="n">35</td><td class="n">4</td><td class="n">11</td><td class="n">13</td><td class="n">1</td></tr>
+            <tr><td>Sat 5 Dec</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="sub">People are unique per day. The week is 4 people, not the sum of the column. Sessions sum to 37. 5 Dec has no pageview; the WhatsApp 400 still fired at 02:46 UTC.</p>
+      </details>
+    </section>
+
+    <section id="s03">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">03 &#183; Conversation quality</p>
+          <h2>There is nothing to grade this week.</h2>
+        </div>
+      </div>
+      <p class="prose">call_analyzed is 0 for Samarthya and 0 for every tenant. $ai_generation is the same: no model, no token count, no cost. PostHog does not price Gemini Live when the event is present; this week the event is absent, so there is no unpriced line to show either. Sentiment, resolution, and the under-10-second opener rate are unscored. The ledger&#8217;s last opener figure is 32.6% of connected calls for 3&#8211;9 Oct. Leave it in that week. They did keep editing prompts: 32 saves (DPD 4 has 16, Bot_NOV 8, IDFC 5, Meesho 3), 8 tool toggles, and 3 prompt tests. That is craft on the script, with no scored calls to show whether it changed anything.</p>
+    </section>
+
+    <section id="s04">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">04 &#183; Findings</p>
+          <h2>The tape is still the outage. The new edge is a WhatsApp form.</h2>
+        </div>
+      </div>
+      <div class="findings">
+
+        <article class="finding critical">
+          <div class="fhead">
+            <span class="fid">F15</span>
+            <span class="chip sev-critical">Critical</span>
+            <span class="chip live">Active now</span>
+            <span class="chip">57 days dark</span>
+          </div>
+          <h3>The call tape is still off for everyone, and this account is still dialing lists into it.</h3>
+          <p>14 launches landed in the product events. call_completed, call_initiated, call_analyzed, credit_reserved, credit_released, and credit_settled did not, for this tenant or for any other. $exception is alive elsewhere (75 events, 3 tenants) and is 0 here, so this is not &#8220;PostHog is down.&#8221; The current dark stretch started at 10:00 UTC on 9 Oct. The finding itself has been open since 12 Sep. A morning of lists is not the close. The close is a morning where the same calls show up on call_completed and on the grader.</p>
+          <div class="fix"><b>Fix.</b> Restore call_completed, call_analyzed, credit_reserved, and credit_settled on this path. Owner: MagickVoice instrumentation. AM: brief list size until that morning exists.</div>
+          <p class="evidence">event inventory 7d, tenant ee122920: those events absent (first event in window is $autocapture 2026-11-30 06:17 UTC). all-tenant 7d IN-list returned api_error 2435/22 tenants, $exception 75/3, campaign_launched 57/6, and no row for call_*, credit_*, $ai_generation. credit_settled 30d baseline: zero rows, all tenants. first_seen 2026-09-12. dark stretch from 2026-10-09 10:00 UTC, 57 days on 2026-12-05.</p>
+        </article>
+
+        <article class="finding degraded">
+          <div class="fhead">
+            <span class="fid">F27</span>
+            <span class="chip sev-degraded">Degraded</span>
+            <span class="chip live">Active now</span>
+            <span class="chip">5 failures</span>
+            <span class="chip">since 4 Dec 11:30</span>
+          </div>
+          <h3>MoneyView cannot save a personal WhatsApp connection, and they tried again this morning.</h3>
+          <p>On MoneyView BOT, choosing whatsapp_personal is followed by messaging_connection_failed, reason validation_error, and by HTTP 400 on /proxy/messaging/connections. Five attempts, five failures. The first, 4 Dec 11:29, failed 42 seconds later. The next four failed 3 to 6 seconds after the choice, the last at 5 Dec 02:46 UTC (08:16 IST). The screen is not showing a way through. Two earlier choices of plain whatsapp, 3 Dec 09:50 and 4 Dec 10:44, produced no failure event and no success event. There is no success event anywhere in this tenant&#8217;s week. The failure event is real: across the project it fired 6 times on 2 tenants, and 5 of those are here. Message delivery is a different, still-dark event. This finding is the save.</p>
+          <div class="fix"><b>Fix.</b> Read the 400 body for whatsapp_personal and compare it with the two plain whatsapp submits that did not 400. Owner: messaging engineering. CSM: tell MoneyView the personal WhatsApp save is being rejected, and that a saved connection was not recorded for the other WhatsApp choice either.</div>
+          <p class="evidence">messaging_connection_failed n=5, provider=whatsapp_personal, reason=validation_error, account a112657e, 2026-12-04 11:30:19, 11:49:47, 12:56:02, 14:43:39, 2026-12-05 02:46:06 UTC. provider_selected n=7 (whatsapp x2 with no fail, whatsapp_personal x5). api_error 400 /proxy/messaging/connections n=5, uniq urls 2, same last timestamp. all-tenant messaging_connection_failed 6 events / 2 tenants. no success event in the tenant inventory.</p>
+        </article>
+
+        <article class="finding friction">
+          <div class="fhead">
+            <span class="fid">F3</span>
+            <span class="chip sev-friction">Friction</span>
+            <span class="chip live">Active</span>
+            <span class="chip">124 dead &#183; 28 rage</span>
+            <span class="chip">since 13 Aug</span>
+          </div>
+          <h3>New broadcast and new call are still screens people click harder than they load.</h3>
+          <p>broadcasts/new collected 35 dead clicks and 2 pageviews, spread across Meesho BOT (13), DPD 4 (11), Bot_NOV (9), and MoneyView (2). calls/new collected 25 dead clicks, 5 rage clicks, and 1 pageview, mostly Meesho BOT (18 dead, 0 views) and Bot_NOV (6 dead). They still launched 14 lists, and the composer opened 42 times, so the factory is getting through. The click tracker says pieces of those two screens do not respond. contact-lists is a different gesture: 10 rage clicks and 3 views. Six of the ten land 2 to 4 seconds before an upload that succeeds. MoneyView&#8217;s 09:41 click on 3 Dec is the one before the upload that fails; the 09:45 click is 2 seconds before the retry that succeeds.</p>
+          <div class="fix"><b>Fix.</b> Watch broadcasts/new and calls/new. The upload control can stay as it is while the rage click keeps preceding a successful file. Owner: product. Last dead click 4 Dec 12:10 UTC. Last rage click 4 Dec 08:14 UTC, on Meesho contact lists, 14 seconds before an upload that succeeded.</div>
+          <p class="evidence">$dead_click 124, $rageclick 28, $pageview 143, 7d. route after /app/: broadcasts/new 35 dead / 0 rage / 2 views; calls/new 25 / 5 / 1; prompts 16 / 1 / 36; calls 8 / 0 / 15; bulk-dispatch-jobs 6 / 0 / 29; contact-lists 2 / 10 / 3; messaging/connections 2 / 0 / 11. per-path calls/new: Meesho 18 dead / 0 views, Bot_NOV 6 / 1. rage on contact-lists: 10 rows, accounts Meesho, DPD 4, IVR, Bot_NOV, MoneyView.</p>
+        </article>
+
+        <article class="finding friction">
+          <div class="fhead">
+            <span class="fid">F8</span>
+            <span class="chip sev-friction">Friction</span>
+            <span class="chip live">Retried 3 Dec</span>
+            <span class="chip">1 of 22</span>
+            <span class="chip">since 18 Aug</span>
+          </div>
+          <h3>One MoneyView file failed, and the retry landed the list.</h3>
+          <p>22 uploads started and 21 succeeded. The failure is one MoneyView file, reason unknown_error, at 3 Dec 09:42:10 UTC, with a matching HTTP 400 on /contact-lists. The same account started again at 09:45:44 and the upload succeeded. A one-person manual launch followed at 09:46, a job was cancelled from the card at 09:46:58, and the 3,453-name list launched at 10:03. The other 20 uploads succeeded on the first try, most within a second of starting. This is the same retry shape as prior weeks, on a different account. IVR was clean this week.</p>
+          <div class="fix"><b>Fix.</b> Credit the retry. Ask only if they raise the file. Owner: CSM. Engineering reopens this only if a file fails and the retry does not follow.</div>
+          <p class="evidence">contact_list_upload_started 22, succeeded 21, failed 1. failed: MoneyView a112657e, reason unknown_error, file_size_bucket 100kb_1mb, 2026-12-03 09:42:10.508 UTC. succeeded same account 09:45:45. campaign_launched 3,453 at 10:03:26. api_error 400 /contact-lists n=1 at 09:42:10.506. bulk_job_cancelled_from_card n=1 at 09:46:58.</p>
+        </article>
+
+        <article class="finding verify">
+          <div class="fhead">
+            <span class="fid">F6</span>
+            <span class="chip sev-verify">Verify</span>
+            <span class="chip live">Active</span>
+            <span class="chip">34,277 names</span>
+          </div>
+          <h3>The number to say out loud is the list size.</h3>
+          <p>There is no safe call count, connect rate, or talk-time total in this window. The figure that matches a button they pressed is 14 campaign_launched rows and 34,277 on recipient_count. AI is 29,830. Static is 4,447, one IVR list. Prior week, from the ledger, was 12 launches and 30,895 names.</p>
+          <div class="fix"><b>Fix.</b> Brief the list size, then say the call tape is dark. Owner: account manager.</div>
+          <p class="evidence">campaign_launched n=14, sum recipient_count 34277, 2026-11-30 06:23 through 2026-12-04 08:15 UTC. call_completed count 0. ledger prior week 2026-11-21 to 2026-11-28: 12 launches / 30895 recipients.</p>
+        </article>
+
+        <article class="finding verify">
+          <div class="fhead">
+            <span class="fid">F7</span>
+            <span class="chip sev-verify">Verify</span>
+            <span class="chip live">Active</span>
+            <span class="chip">events still absent</span>
+          </div>
+          <h3>Automation runs and message delivery are still unmeasured, on every tenant.</h3>
+          <p>automation_execution_triggered, automation_action_completed, and messages_dispatched do not appear in this tenant&#8217;s inventory, and they do not appear in the all-tenant seven-day check. That is the old gap. It is separate from F27, which is a connection-save event that does exist and is failing. Webhook and workflow log lines were not read this week. Do not carry an older line count forward.</p>
+          <div class="fix"><b>Fix.</b> Keep delivery out of the brief until messages_dispatched returns. Owner: account manager for the brief, engineering for the event. The WhatsApp save is F27, not this card.</div>
+          <p class="evidence">inventory and all-tenant 7d query: no row for automation_execution_triggered, automation_action_completed, messages_dispatched. messaging_connection_* is a different event and is present. Loki not queried.</p>
+        </article>
+
+        <article class="finding verify">
+          <div class="fhead">
+            <span class="fid">F5</span>
+            <span class="chip sev-verify">Verify</span>
+            <span class="chip live">Event half checked</span>
+            <span class="chip">0 graded</span>
+          </div>
+          <h3>The grader wrote nothing, here or anywhere.</h3>
+          <p>call_analyzed is 0 in the inventory and 0 in the all-tenant check. Dispatcher log lines were not read, so this card covers the event only. When the event returns, resolution and sentiment are a model grading its own transcript. They compare calls inside the account. They are not a customer-confirmed outcome.</p>
+          <div class="fix"><b>Fix.</b> Quote the event, not a log line from an older week. Owner: voice and analysis, when Loki is readable again.</div>
+          <p class="evidence">call_analyzed absent from tenant inventory and from the all-tenant 7d event list. $ai_generation likewise 0. Loki not queried.</p>
+        </article>
+
+        <article class="finding verify">
+          <div class="fhead">
+            <span class="fid">F11</span>
+            <span class="chip sev-verify">Verify</span>
+            <span class="chip live">Improved</span>
+            <span class="chip">2 people &#8594; 4</span>
+          </div>
+          <h3>Seat count doubled, on a week they also launched more.</h3>
+          <p>Four people produced 143 pageviews and 37 sessions. Last week was two people, 79 pageviews, 25 sessions. Thursday is the day all four were in (35 pageviews, 11 sessions), and it is also the day of the 9,467-name list. Wednesday was one person and five pageviews, and that person still launched MoneyView&#8217;s 3,453. Growing seats are the useful leading sign. The base is still four. It is a watch, and it is a good watch.</p>
+          <div class="fix"><b>Fix.</b> Note the growth. Do not open a save motion off a base of four. Owner: account manager.</div>
+          <p class="evidence">uniq person_id on $pageview = 4, uniq $session_id = 37, count = 143, first pageview 2026-11-30 06:17 UTC, last pageview 2026-12-04 11:35 UTC. by day users: 30 Nov 3, 1 Dec 2, 2 Dec 2, 3 Dec 1, 4 Dec 4. ledger prior week: 2 people, 25 sessions, 79 pageviews.</p>
+        </article>
+
+        <article class="finding noise">
+          <div class="fhead">
+            <span class="fid">F9</span>
+            <span class="chip sev-noise">Noise</span>
+            <span class="chip live">Active</span>
+            <span class="chip">149 errors &#183; 109 links</span>
+            <span class="chip">since 13 Aug</span>
+          </div>
+          <h3>Looking up a call that has no thread is still 90% of the console error list.</h3>
+          <p>149 of 165 API errors are HTTP 404 on /threads/by-call/:id, across 109 distinct URLs. Last week that was 36 errors and 30 URLs. The share is the same, about 90%, and the count rose with a busier console. Meesho BOT 76 (61 links), MoneyView 41 (32), Bot_NOV 19 (6), DPD 4 11 (9), IDFC 2 (1). Last one was 4 Dec 13:03 UTC, on Meesho. An empty thread reported as an error is burying the six real 400s.</p>
+          <div class="fix"><b>Fix.</b> Render an empty state for a call with no thread, and stop counting it as api_error. Owner: console engineering.</div>
+          <p class="evidence">api_error 7d, status 404, path /threads/by-call/:id, n=149, uniq $current_url by account 61+32+6+9+1 = 109, first 2026-11-30 06:32:05, last 2026-12-04 13:03:57 UTC. 149/165 = 90.3%. ledger prior week 36/30.</p>
+        </article>
+
+        <article class="finding noise">
+          <div class="fhead">
+            <span class="fid">F25</span>
+            <span class="chip sev-noise">Noise</span>
+            <span class="chip">Last seen 1 Dec</span>
+            <span class="chip">2 lookups, 1 job</span>
+          </div>
+          <h3>A bulk-job lookup 404&#8217;d again, twice, in the same tenth of a second.</h3>
+          <p>This was stood down on 14 Nov because the path had gone quiet. On 1 Dec at 08:58:28 UTC, Meesho BOT requested /bulk-dispatch-jobs/:id twice, 30 milliseconds apart, one URL, both 404. It is not the old pattern of three tries per job, and it did not repeat. The list factory kept launching after it. Recorded so the number stays F25 if the three-try pattern comes back.</p>
+          <div class="fix"><b>Fix.</b> Leave it unless a job 404s in a burst again. Owner: console engineering.</div>
+          <p class="evidence">api_error 404 /bulk-dispatch-jobs/:id n=2, uniq urls 1, account 5b2b6fdb, 2026-12-01 08:58:28.128 and .158 UTC. no other job 404 in the week. first_seen of F25 2026-11-07. resolved on absence 2026-11-14. returned this window.</p>
+        </article>
+
+      </div>
+      <p class="held" style="margin-top:16px">Held, and not reopened: F2, F10, F12, F16, F20, F21, F22, F23, F24. Not re-measured, because Grafana was not readable: F1, F4, F17, F18, F19. Not exercised: F13 (no invite call). Not seen: F26 (no call link with a space). F14 stays open and small: HTTP 403 is 0, and one browser-call end returned 404 on Meesho at 2 Dec 05:33, one second after a prompt test. n=1. Not raised: the five IDFC prompt 404s on one URL, 1 Dec 11:10&#8211;11:37, because five prompt saves landed in the same half hour, the last at 11:39. The two knowledge-base 409s on DPD 4 at 3 Dec 10:37 are two seconds apart, and editing continued.</p>
+    </section>
+
+    <section id="s05">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">05 &#183; Error surface</p>
+          <h2>165 console errors. Six of them are the platform saying no.</h2>
+        </div>
+      </div>
+      <p class="prose">Every api_error in the week is in this table. 404 on a missing thread is an empty result reported as an error. 400 on the messaging connection is a save the API refused. 400 on the contact list is the file that was retried. 409 on the knowledge base is a double submit. There is no 403, so nothing here is a feature flag hiding a screen they keep opening. There is no 429 and no 500.</p>
+      <div class="panel">
+        <div class="scroll">
+        <table>
+          <thead><tr><th>Status</th><th>Path</th><th class="n">Count</th><th>Last seen (UTC)</th><th>Read as</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">404</td><td class="mono">/threads/by-call/:id</td><td class="n">149</td><td class="mono">4 Dec 13:03</td><td>Empty thread, F9</td></tr>
+            <tr><td class="mono">400</td><td class="mono">/proxy/messaging/connections</td><td class="n">5</td><td class="mono">5 Dec 02:46</td><td>Personal WhatsApp save, F27</td></tr>
+            <tr><td class="mono">404</td><td class="mono">/proxy/prompts</td><td class="n">5</td><td class="mono">1 Dec 11:37</td><td>One IDFC prompt, then saves</td></tr>
+            <tr><td class="mono">404</td><td class="mono">/bulk-dispatch-jobs/:id</td><td class="n">2</td><td class="mono">1 Dec 08:58</td><td>One job, two lookups, F25</td></tr>
+            <tr><td class="mono">409</td><td class="mono">/proxy/knowledge-bases/:id</td><td class="n">2</td><td class="mono">3 Dec 10:37</td><td>DPD 4, double submit</td></tr>
+            <tr><td class="mono">404</td><td class="mono">/proxy/browser-call/:id/end</td><td class="n">1</td><td class="mono">2 Dec 05:33</td><td>Prompt-test hangup, n=1</td></tr>
+            <tr><td class="mono">400</td><td class="mono">/contact-lists</td><td class="n">1</td><td class="mono">3 Dec 09:42</td><td>MoneyView file, retried, F8</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="sub">149 + 5 + 5 + 2 + 2 + 1 + 1 = 165. Edge HTTP from Loki was not read, so this is the console&#8217;s own error event, which misses some failures and records some non-errors.</p>
+      </div>
+    </section>
+
+    <section id="s06">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">06 &#183; Timeline</p>
+          <h2>A Monday factory, a Thursday list, and a WhatsApp form that is still failing.</h2>
+        </div>
+      </div>
+      <p class="prose">Older days, including the call tape stopping on 9 Oct, are in the running ledger. This list is the seven days just closed. Times are UTC. 02:46 UTC is 08:16 IST.</p>
+      <ol class="tl">
+        <li>
+          <div class="tldate">28 Nov</div>
+          <div class="tldotwrap"><div class="tldot"></div></div>
+          <div>Window opens at 04:34. The prior report closed at 04:31. The three minutes between them have no events, and neither does the rest of Saturday.</div>
+        </li>
+        <li>
+          <div class="tldate">29 Nov</div>
+          <div class="tldotwrap"><div class="tldot"></div></div>
+          <div>No product events.</div>
+        </li>
+        <li>
+          <div class="tldate">30 Nov</div>
+          <div class="tldotwrap"><div class="tldot good"></div></div>
+          <div>Heaviest list day. Meesho AI 1,728 at 06:23. DPD 4 AI 2,564 at 07:12, 2,529 at 08:29, 3,093 at 10:25. IVR static 4,447 at 09:23 after a clean upload at 09:22. Bot_NOV uploaded at 11:15 and did not launch. Three people, 45 pageviews, 56 dead clicks. Rage clicks on contact lists sit 2 to 4 seconds before uploads that succeed.</div>
+        </li>
+        <li>
+          <div class="tldate">1 Dec</div>
+          <div class="tldotwrap"><div class="tldot warn"></div></div>
+          <div>Meesho AI 1,667 at 07:37. Two bulk-job 404s at 08:58, one URL. IDFC hits one prompt with five 404s from 11:10 to 11:37, then saves the prompt five times and toggles tools, last save 11:39. Two people, 36 pageviews, 47 API errors, 13 rage clicks, the week&#8217;s high.</div>
+        </li>
+        <li>
+          <div class="tldate">2 Dec</div>
+          <div class="tldotwrap"><div class="tldot good"></div></div>
+          <div>Meesho launches 1,604, 1,554, 1,470, and 436. MoneyView launches 264 at 08:45. Bot_NOV uploads at 05:07 and does not launch. A Meesho prompt test at 05:32 is followed at 05:33 by one browser-call end 404. Two people, 22 pageviews.</div>
+        </li>
+        <li>
+          <div class="tldate">3 Dec</div>
+          <div class="tldotwrap"><div class="tldot serious"></div></div>
+          <div>MoneyView&#8217;s file fails at 09:42, succeeds at 09:45, launches one manual call at 09:46, cancels a job from the card at 09:46:58, selects plain WhatsApp at 09:50 with no failure event, and launches 3,453 at 10:03. DPD 4 gets two knowledge-base 409s at 10:37 and keeps editing. One person, five pageviews, 41 API errors. DPD 4&#8217;s last event of the week is 11:04.</div>
+        </li>
+        <li>
+          <div class="tldate">4 Dec</div>
+          <div class="tldotwrap"><div class="tldot serious"></div></div>
+          <div>Meesho AI 9,467 at 08:15, after three uploads from 08:12 to 08:15. All four people are in the console. MoneyView selects plain WhatsApp at 10:44 with no failure, then personal WhatsApp fails at 11:30, 11:49, 12:56, and 14:43. Last thread 404 at 13:03. Someone opens the Default account b2bd2428, three pageviews, no launch. Last pageview of the week is 11:35.</div>
+        </li>
+        <li>
+          <div class="tldate">5 Dec</div>
+          <div class="tldotwrap"><div class="tldot bad"></div></div>
+          <div>No pageview. MoneyView selects personal WhatsApp at 02:46:00 and the save fails at 02:46:06, the fifth rejection. Report cut 04:34 UTC.</div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="s07">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">07 &#183; Adoption and friction</p>
+          <h2>Same factory, more hands, same two screens.</h2>
+        </div>
+      </div>
+      <p class="prose">Prior-week figures are the 21&#8211;28 Nov ledger, not a second query. The comparison is the leading one: seats went from 2 to 4 while list size went from 30,895 to 34,277. API errors rose from 40 to 165, and 113 of that rise is the thread 404 (36 to 149). Bot_NOV had three of the four people in it at some point, 32 pageviews, two successful uploads, and no launch. That is a prepared account, and there is no error that says it is blocked. IDFC edited a prompt and did not launch. Hero and Meesho IVR were visits.</p>
+      <div class="panel">
+        <div class="scroll">
+        <table>
+          <thead><tr><th></th><th class="n">This week</th><th class="n">Prior week</th></tr></thead>
+          <tbody>
+            <tr><td>Names launched</td><td class="n">34,277</td><td class="n">30,895</td></tr>
+            <tr><td>Launches</td><td class="n">14</td><td class="n">12</td></tr>
+            <tr><td>Console people</td><td class="n">4</td><td class="n">2</td></tr>
+            <tr><td>Sessions</td><td class="n">37</td><td class="n">25</td></tr>
+            <tr><td>Pageviews</td><td class="n">143</td><td class="n">79</td></tr>
+            <tr><td>API errors</td><td class="n">165</td><td class="n">40</td></tr>
+            <tr><td>Thread 404s</td><td class="n">149</td><td class="n">36</td></tr>
+            <tr><td>Upload failures</td><td class="n">1, retried</td><td class="n">3, retried</td></tr>
+            <tr><td>call_completed</td><td class="n">0</td><td class="n">0</td></tr>
+            <tr><td>Prompt saves</td><td class="n">32</td><td class="n">5</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="sub">Prompt saves last week are the ledger&#8217;s Meesho save plus DPD 4&#8217;s four saves. Dead-click totals for last week were not stored as one number, so they are not compared here.</p>
+      </div>
+      <div class="panel">
+        <h3>Where the clicks missed</h3>
+        <div class="scroll">
+        <table>
+          <thead><tr><th>Screen</th><th class="n">Dead clicks</th><th class="n">Rage</th><th class="n">Pageviews</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">broadcasts/new</td><td class="n">35</td><td class="n">0</td><td class="n">2</td></tr>
+            <tr><td class="mono">calls/new</td><td class="n">25</td><td class="n">5</td><td class="n">1</td></tr>
+            <tr><td class="mono">prompts</td><td class="n">16</td><td class="n">1</td><td class="n">36</td></tr>
+            <tr><td class="mono">calls</td><td class="n">8</td><td class="n">0</td><td class="n">15</td></tr>
+            <tr><td class="mono">bulk-dispatch-jobs</td><td class="n">6</td><td class="n">0</td><td class="n">29</td></tr>
+            <tr><td class="mono">contact-lists</td><td class="n">2</td><td class="n">10</td><td class="n">3</td></tr>
+            <tr><td class="mono">messaging/connections</td><td class="n">2</td><td class="n">0</td><td class="n">11</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="sub">messaging/connections has 11 views and 2 dead clicks. The WhatsApp failure is the 400, not a dead control. Prompt editors also picked up scattered rage, one or two clicks on a prompt, and the 32 saves still landed. One dead click sits on a route below this cut. The week total is 124.</p>
+      </div>
+    </section>
+
+    <section id="s08">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">08 &#183; Recommendation</p>
+          <h2>Restore the tape, then read the WhatsApp 400.</h2>
+        </div>
+      </div>
+      <div class="recs">
+        <div class="rec"><div class="rn">01</div><div><b>Put call_completed back on the path.</b> Until a morning shows the same calls on call_completed and on the grader, connect rate, talk time, and credit stay out of the brief. 57 days is long enough that the customer call will ask.<div class="owner">Owner: MagickVoice instrumentation &#183; F15</div></div></div>
+        <div class="rec"><div class="rn">02</div><div><b>Read the personal WhatsApp 400, and tell MoneyView we can see the rejections.</b> Five of five whatsapp_personal saves failed, the last at 02:46 UTC today. The two plain WhatsApp choices did not fail and did not record a success. Do not tell them a connection is live.<div class="owner">Owner: messaging engineering, with CSM on the customer note &#183; F27</div></div></div>
+        <div class="rec"><div class="rn">03</div><div><b>Brief 34,277 names, 14 lists, and four people.</b> That is the week. Credit the MoneyView retry. Mention that Bot_NOV uploaded twice and did not launch, without calling the account blocked. Leave 36.4% in the 3&#8211;9 Oct week.<div class="owner">Owner: account manager &#183; F6, F11, F8</div></div></div>
+        <div class="rec"><div class="rn">04</div><div><b>Empty-state the missing call thread.</b> 149 errors, 109 links, 90% of the console list, up from 36 last week because the console was busier.<div class="owner">Owner: console engineering &#183; F9</div></div></div>
+        <div class="rec"><div class="rn">05</div><div><b>Look at broadcasts/new and calls/new.</b> 35 dead clicks against 2 views, and 25 dead clicks against 1 view. The lists still launch, so this is a screen people fight, not a factory that is down.<div class="owner">Owner: product &#183; F3</div></div></div>
+      </div>
+    </section>
+
+    <section id="s09">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">09 &#183; Method</p>
+          <h2>What was counted, and what was not.</h2>
+        </div>
+      </div>
+      <ul class="method prose">
+        <li>Tenant ee122920-8af6-4c0d-af1a-3bf4d93c1414, groups.name Samarthya&#8217;s Organization, index 0, created 2026-06-16 06:11 UTC. Age is 172 days on 5 Dec. The id and the created_at are the stored identity. Events still arrive on that id, so the name was not re-resolved. Display names on the known accounts did not change.</li>
+        <li>PostHog project 454290. Queried at 2026-12-05 04:34:53 UTC. Every customer query uses timestamp &gt;= now() - 7 days, so the window is 2026-11-28 04:34:53 UTC through that instant. The prior report closed at 2026-11-28 04:31:55 UTC. The three minutes between the windows have no events. Days with no rows are drawn as zero.</li>
+        <li>Loki and Prometheus were not queried. Grafana Cloud needs an interactive login this environment cannot complete. Do not brief last week&#8217;s Gemini lines, static lines, webhook lines, or HTTP mix as this week. The &#8220;both sources cover the same seven days&#8221; line applies only when logs are read. This week, PostHog is the only source, and it covers the window above.</li>
+        <li>The 30-day credit_settled baseline is a baseline, not customer volume. It returned zero rows for every tenant. The ledger&#8217;s last settled days are 8&#8211;9 Oct, which are outside that 30 days. Reconcile against the ledger. Do not brief a leak.</li>
+        <li>Prior-week comparison is the 21&#8211;28 Nov ledger. It was not re-queried. call_completed at zero for every tenant is why F15 stays open. A missing call event is not a reason to go hunting for a second Samarthya tenant.</li>
+        <li>$exception is 0 here and 75 on 3 other tenants. Feature-gating 403s are 0. Absent automation events, with the event absent everywhere, means the measurement is missing. The WhatsApp failure is the opposite case: the event exists, another tenant has one failure, and this tenant has five.</li>
+        <li>recipient_count is the list size at launch. Connected, talk time, and pipeline were not measured. Model-scored quality was not measured. Group created_at on the November DPD accounts is the day PostHog first stored the group, not the day the account was born. Two groups are both named Default: b2bd2428 (3 pageviews on 4 Dec) and e83abf36 (two group-identify events on 30 Nov).</li>
+        <li>Governed metric catalog: this project has no saved metrics. Figures above are one-off counts. This is the eighteenth weekly run. The running ledger is what makes the 57-day stamp true past a seven-day query.</li>
+      </ul>
+    </section>
+  </div>
+<script>
+(function () {
+  var days = ["28 Nov", "29 Nov", "30 Nov", "1 Dec", "2 Dec", "3 Dec", "4 Dec", "5 Dec"];
+  var ai = [0, 0, 9914, 1667, 5328, 3454, 9467, 0];
+  var stat = [0, 0, 4447, 0, 0, 0, 0, 0];
+  var errs = [0, 0, 32, 47, 30, 41, 14, 1];
+  var SVGNS = "http://www.w3.org/2000/svg";
+
+  function cssVar(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+  function fmt(n) {
+    return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+  function el(name, attrs) {
+    var node = document.createElementNS(SVGNS, name);
+    for (var k in attrs) node.setAttribute(k, attrs[k]);
+    return node;
+  }
+  function isDark() {
+    var t = document.documentElement.getAttribute("data-theme");
+    if (t === "dark") return true;
+    if (t === "light") return false;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function clear(node) {
+    while (node.firstChild) node.removeChild(node.firstChild);
+  }
+
+  function drawStacked(svgId, tipId, series, maxY, height) {
+    var svg = document.getElementById(svgId);
+    var tip = document.getElementById(tipId);
+    clear(svg);
+    var ink = cssVar("--ink");
+    var ink3 = cssVar("--ink-3");
+    var grid = cssVar("--grid");
+    var W = 1040;
+    var H = height;
+    var left = 56;
+    var right = 16;
+    var top = 36;
+    var bottom = 36;
+    var plotW = W - left - right;
+    var plotH = H - top - bottom;
+    var n = days.length;
+    var slot = plotW / n;
+    var barW = Math.min(46, slot * 0.62);
+    var base = top + plotH;
+
+    var ticks = [0, maxY / 2, maxY];
+    for (var t = 0; t < ticks.length; t++) {
+      var val = ticks[t];
+      var y = base - (val / maxY) * plotH;
+      svg.appendChild(el("line", {
+        x1: left, x2: W - right, y1: y, y2: y,
+        stroke: grid, "stroke-width": 1
+      }));
+      var label = el("text", {
+        x: left - 8, y: y + 4, "text-anchor": "end",
+        fill: ink3, "font-size": 11,
+        "font-family": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+      });
+      label.textContent = fmt(val);
+      svg.appendChild(label);
+    }
+
+    for (var i = 0; i < n; i++) {
+      var x = left + slot * i + (slot - barW) / 2;
+      var cursor = base;
+      var drawn = 0;
+      var total = 0;
+      var parts = [];
+      var segments = 0;
+      for (var c = 0; c < series.length; c++) if (series[c].values[i]) segments += 1;
+      for (var s = 0; s < series.length; s++) {
+        total += series[s].values[i];
+        if (!series[s].values[i]) continue;
+        var h = (series[s].values[i] / maxY) * plotH;
+        if (drawn > 0) cursor -= 2;
+        var y = cursor - h;
+        var rect = el("rect", {
+          x: x, y: y, width: barW, height: Math.max(h, 0), rx: 4, ry: 4,
+          fill: cssVar(series[s].color)
+        });
+        svg.appendChild(rect);
+        if (segments > 1 && h >= 22) {
+          var inside = el("text", {
+            x: x + barW / 2, y: y + h / 2 + 4, "text-anchor": "middle",
+            fill: series[s].ink || "#ffffff", "font-size": 11, "font-weight": "650",
+            "font-family": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+          });
+          inside.textContent = fmt(series[s].values[i]);
+          svg.appendChild(inside);
+        }
+        parts.push(series[s].name + " " + fmt(series[s].values[i]));
+        cursor = y;
+        drawn += 1;
+      }
+      var topY = drawn ? cursor : base;
+      var above = el("text", {
+        x: x + barW / 2, y: (drawn ? topY : base) - 14, "text-anchor": "middle",
+        fill: drawn ? ink : ink3, "font-size": 12, "font-weight": "650",
+        "font-family": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+      });
+      above.textContent = fmt(total);
+      svg.appendChild(above);
+
+      var xlab = el("text", {
+        x: x + barW / 2, y: H - 12, "text-anchor": "middle",
+        fill: ink3, "font-size": 11,
+        "font-family": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+      });
+      xlab.textContent = days[i];
+      svg.appendChild(xlab);
+
+      var hit = el("rect", {
+        x: left + slot * i, y: top, width: slot, height: plotH,
+        fill: "transparent"
+      });
+      hit.setAttribute("data-tip", days[i] + ": " + (parts.length ? parts.join(", ") : "0"));
+      svg.appendChild(hit);
+    }
+
+    svg.onmousemove = function (ev) {
+      var node = ev.target;
+      var text = node.getAttribute && node.getAttribute("data-tip");
+      if (!text) {
+        tip.style.display = "none";
+        return;
+      }
+      var box = svg.parentNode.getBoundingClientRect();
+      tip.style.display = "block";
+      tip.style.left = (ev.clientX - box.left) + "px";
+      tip.style.top = (ev.clientY - box.top) + "px";
+      tip.textContent = text;
+    };
+    svg.onmouseleave = function () { tip.style.display = "none"; };
+  }
+
+  function draw() {
+    drawStacked("chartLists", "tipLists", [
+      { name: "AI", values: ai, color: "--cat-blue", ink: "#ffffff" },
+      { name: "Static", values: stat, color: "--cat-orange", ink: "#1a100c" }
+    ], 18000, 280);
+    drawStacked("chartErr", "tipErr", [
+      { name: "API errors", values: errs, color: "--accent" }
+    ], 60, 240);
+    var btn = document.getElementById("themeBtn");
+    btn.textContent = isDark() ? "Light" : "Dark";
+  }
+
+  document.getElementById("themeBtn").addEventListener("click", function () {
+    document.documentElement.setAttribute("data-theme", isDark() ? "light" : "dark");
+    try { localStorage.setItem("samarthya-health-theme", document.documentElement.getAttribute("data-theme")); } catch (e) {}
+    draw();
+  });
+
+  try {
+    var saved = localStorage.getItem("samarthya-health-theme");
+    if (saved === "dark" || saved === "light") document.documentElement.setAttribute("data-theme", saved);
+  } catch (e) {}
+
+  draw();
+})();
+</script>
+</body>
+</html>

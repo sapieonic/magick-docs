@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>BKP Homes Health Review</title>
+  <meta name="description" content="249 handled calls and a Friday spent saving prompts against a locked branching control, 5-12 Dec 2026.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232a78d6'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='white' font-family='system-ui' font-size='16' font-weight='700'%3EB%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --plane:#f4f6f5;
+      --surface:#ffffff;
+      --surface-2:#fafbfa;
+      --ink:#0d1211;
+      --ink-2:#555e5b;
+      --ink-3:#7f8a87;
+      --rule:#e2e6e4;
+      --rule-strong:#c8cfcc;
+      --grid:#e8ebe9;
+      --accent:#2a78d6;
+      --cat-blue:#2a78d6;
+      --cat-orange:#eb6834;
+      --cat-aqua:#1baf7a;
+      --good:#0ca30c;
+      --warning:#fab219;
+      --serious:#ec835a;
+      --critical:#d03b3b;
+      --good-text:#0ca30c;
+      --warning-text:#8a6000;
+      --serious-text:#a94f26;
+      --critical-text:#d03b3b;
+      --shadow: 0 1px 0 rgba(13,18,17,.04);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --plane:#0e1211;
+        --surface:#181c1b;
+        --surface-2:#1d2221;
+        --ink:#f1f4f3;
+        --ink-2:#a6b0ac;
+        --ink-3:#7f8a87;
+        --rule:#272d2b;
+        --rule-strong:#39413e;
+        --grid:#242a28;
+        --accent:#3987e5;
+        --cat-blue:#3987e5;
+        --cat-orange:#d95926;
+        --cat-aqua:#199e70;
+        --good-text:#0ca30c;
+        --warning-text:#fab219;
+        --serious-text:#ec835a;
+        --critical-text:#d03b3b;
+        --shadow: 0 1px 0 rgba(0,0,0,.35);
+      }
+    }
+    :root[data-theme="dark"] {
+      --plane:#0e1211;
+      --surface:#181c1b;
+      --surface-2:#1d2221;
+      --ink:#f1f4f3;
+      --ink-2:#a6b0ac;
+      --ink-3:#7f8a87;
+      --rule:#272d2b;
+      --rule-strong:#39413e;
+      --grid:#242a28;
+      --accent:#3987e5;
+      --cat-blue:#3987e5;
+      --cat-orange:#d95926;
+      --cat-aqua:#199e70;
+      --good-text:#0ca30c;
+      --warning-text:#fab219;
+      --serious-text:#ec835a;
+      --critical-text:#d03b3b;
+      --shadow: 0 1px 0 rgba(0,0,0,.35);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--plane);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 32px 24px 80px; }
+    .prose { max-width: 68ch; }
+    .mono, .eyebrow, .chip, .evidence, th, .idchip, .tick, .delta, .fid {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    }
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      font-size: 11px;
+      color: var(--ink-3);
+      margin: 0 0 8px;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      letter-spacing: -.032em;
+      line-height: 1.1;
+      margin: 0 0 12px;
+      font-weight: 650;
+    }
+    h2 {
+      font-size: 1.35rem;
+      letter-spacing: -.02em;
+      margin: 0 0 8px;
+      font-weight: 650;
+    }
+    h3 { font-size: 1rem; margin: 0 0 6px; font-weight: 650; }
+    p { margin: 0 0 12px; }
+    a { color: var(--accent); }
+    .mast {
+      display: flex; justify-content: space-between; gap: 24px; align-items: flex-start;
+      margin-bottom: 28px;
+    }
+    .thesis { color: var(--ink-2); font-size: 1.05rem; max-width: 68ch; }
+    .tools { display: flex; gap: 8px; flex-shrink: 0; }
+    button.theme {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      border-radius: 8px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font: inherit;
+      font-size: 13px;
+    }
+    .idrow { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
+    .idchip {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      letter-spacing: .04em;
+      color: var(--ink-2);
+      font-variant-numeric: tabular-nums;
+    }
+    .meta { font-size: 12px; color: var(--ink-3); margin-top: 8px; }
+    .rail {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 28px 0 40px;
+    }
+    .vcell {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 16px 16px 14px;
+      box-shadow: var(--shadow);
+    }
+    .vtop { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .vstate {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      font-size: 11px;
+    }
+    .vlabel { font-size: 13px; color: var(--ink-3); margin-bottom: 6px; }
+    .vnote { font-size: 13.5px; color: var(--ink-2); margin: 0; line-height: 1.45; }
+    section { margin: 48px 0; }
+    .sec-head { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 16px; }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+      gap: 12px;
+      margin: 20px 0 28px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .kpi .val {
+      font-size: 1.85rem;
+      font-weight: 650;
+      letter-spacing: -.03em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .kpi .cap { font-size: 12.5px; color: var(--ink-3); margin-top: 6px; }
+    .delta {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-top: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .delta.up { color: var(--good-text); }
+    .delta.down { color: var(--serious-text); }
+    .delta.flat { color: var(--ink-3); }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 18px 18px 12px;
+      margin: 16px 0;
+    }
+    .panel h3 { color: var(--ink); }
+    .sub { font-size: 13px; color: var(--ink-3); margin: 0 0 12px; }
+    .chart { width: 100%; height: 240px; display: block; }
+    .chart.tall { height: 180px; }
+    .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--ink-2); margin: 8px 0 0; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 13.5px; }
+    th {
+      text-align: left;
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      font-size: 10.5px;
+      color: var(--ink-3);
+      font-weight: 500;
+      border-bottom: 1px solid var(--rule-strong);
+      padding: 8px 10px;
+      white-space: nowrap;
+    }
+    td { padding: 8px 10px; border-bottom: 1px solid var(--rule); }
+    td.n, th.n { text-align: right; }
+    tr:hover td { background: var(--surface-2); }
+    .findings { display: flex; flex-direction: column; gap: 12px; }
+    .finding {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 16px 18px 14px 18px;
+      border-left: 4px solid var(--rule-strong);
+    }
+    .finding.critical { border-left-color: var(--critical); }
+    .finding.degraded { border-left-color: var(--serious); }
+    .finding.friction { border-left-color: var(--warning); }
+    .finding.noise { border-left-color: var(--ink-3); }
+    .finding.verify { border-left-color: var(--accent); }
+    .finding.resolved { border-left-color: var(--good); }
+    .fhead { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+    .fid { font-size: 12px; letter-spacing: .08em; color: var(--ink-2); }
+    .chip {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      border-radius: 999px;
+      padding: 3px 8px;
+      border: 1px solid var(--rule);
+      color: var(--ink-2);
+    }
+    .chip.sev-critical { color: var(--critical-text); border-color: var(--critical); }
+    .chip.sev-degraded { color: var(--serious-text); border-color: var(--serious); }
+    .chip.sev-friction { color: var(--warning-text); border-color: var(--warning); }
+    .chip.sev-noise { color: var(--ink-3); }
+    .chip.sev-verify { color: var(--accent); border-color: var(--accent); }
+    .chip.live { color: var(--serious-text); }
+    .chip.resolved { color: var(--good-text); }
+    .fix {
+      background: var(--surface-2);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 14px;
+      margin: 10px 0;
+    }
+    .fix b { font-weight: 650; }
+    .evidence {
+      font-size: 11.5px;
+      color: var(--ink-3);
+      margin: 8px 0 0;
+      word-break: break-word;
+    }
+    .tl { list-style: none; margin: 0; padding: 0; }
+    .tl li {
+      display: grid;
+      grid-template-columns: 92px 16px 1fr;
+      gap: 12px;
+      padding: 0 0 18px;
+    }
+    .tldate {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      color: var(--ink-3);
+      text-align: right;
+      padding-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .tldotwrap { position: relative; }
+    .tldotwrap:before {
+      content: "";
+      position: absolute;
+      left: 6px; top: 10px; bottom: -18px;
+      width: 1px;
+      background: var(--rule-strong);
+    }
+    .tl li:last-child .tldotwrap:before { display: none; }
+    .tldot {
+      width: 13px; height: 13px; border-radius: 50%;
+      background: var(--surface);
+      border: 2px solid var(--ink-3);
+      position: relative; z-index: 1; margin-top: 4px;
+    }
+    .tldot.good { border-color: var(--good); }
+    .tldot.warn { border-color: var(--warning); }
+    .tldot.serious { border-color: var(--serious); }
+    .tldot.accent { border-color: var(--accent); }
+    .recs { display: flex; flex-direction: column; gap: 10px; }
+    .rec {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 12px;
+    }
+    .rn {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 650;
+    }
+    .owner { font-size: 12.5px; color: var(--ink-3); margin-top: 4px; }
+    details.appendix {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-top: 16px;
+    }
+    details.appendix summary { cursor: pointer; font-weight: 650; }
+    .tip {
+      position: absolute;
+      pointer-events: none;
+      background: var(--ink);
+      color: var(--plane);
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      transform: translate(-50%, -120%);
+      display: none;
+      z-index: 5;
+    }
+    .closed { font-size: 14px; color: var(--ink-2); }
+    .method li { margin-bottom: 6px; }
+    @media (max-width: 860px) {
+      .rail { grid-template-columns: 1fr 1fr; }
+      .mast { flex-direction: column; }
+      .tl li { grid-template-columns: 72px 16px 1fr; }
+    }
+    @media (max-width: 560px) {
+      .rail { grid-template-columns: 1fr; }
+      .wrap { padding: 24px 16px 64px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="mast">
+      <div>
+        <p class="eyebrow">Customer health review &#183; production</p>
+        <h1>BKP Homes</h1>
+        <p class="thesis">249 calls ran on the Inbound desk, with the IVR on every one. On Friday the team saved 17 prompts and 18 automation edits, and the branching control locked 46 times.</p>
+        <div class="idrow">
+          <span class="idchip">tenant b741952f-e815-430b-8136-8b4b59070a3e</span>
+          <span class="idchip">account Inbound cc0bd2e4-388e-4512-bb5e-1a0b41996f81</span>
+          <span class="idchip">189 days on platform</span>
+          <span class="idchip">created 2026-06-06</span>
+        </div>
+        <p class="meta mono">window 2026-12-05 06:30 UTC &#8594; 2026-12-12 06:30 UTC &#183; PostHog and Loki &#183; eighteenth weekly run</p>
+      </div>
+      <div class="tools">
+        <button class="theme" type="button" id="themeBtn" aria-label="Toggle color theme">Theme</button>
+      </div>
+    </header>
+
+    <div class="rail" aria-label="Component verdicts">
+      <div class="vcell">
+        <div class="vtop"><span class="dot" style="background:var(--good)"></span><span class="vstate" style="color:var(--good-text)">Healthy</span></div>
+        <div class="vlabel">Voice</div>
+        <p class="vnote">249 sessions, all on Inbound. IVR matched every session. Gemini errors 0. WhatsApp adapter errors 0. One unlabeled warning, on Wednesday.</p>
+      </div>
+      <div class="vcell">
+        <div class="vtop"><span class="dot" style="background:var(--serious)"></span><span class="vstate" style="color:var(--serious-text)">Degraded</span></div>
+        <div class="vlabel">Platform</div>
+        <p class="vnote">The HTTP edge is fine: p95 50 ms, no 500s. The product record of a call is still dark for every tenant, 64 days. Brief the logs, not a zero-call week.</p>
+      </div>
+      <div class="vcell">
+        <div class="vtop"><span class="dot" style="background:var(--warning)"></span><span class="vstate" style="color:var(--warning-text)">Friction</span></div>
+        <div class="vlabel">Automations</div>
+        <p class="vnote">Sends look clean in the logs: 762 webhook lines, 462 message lines, 0 errors. The builder locked branching 46 times on Friday while 7 rules still saved.</p>
+      </div>
+      <div class="vcell">
+        <div class="vtop"><span class="dot" style="background:var(--warning)"></span><span class="vstate" style="color:var(--warning-text)">Friction</span></div>
+        <div class="vlabel">Console</div>
+        <p class="vnote">1,169 store clicks, up from 419. Same 3 people. Friday held the rage, the dead clicks, and the branching locks. Saturday morning they were still in call records.</p>
+      </div>
+    </div>
+
+    <section id="s01">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">01 &#183; Where they stand</p>
+          <h2>The phone ran. Friday was spent in the builder.</h2>
+        </div>
+      </div>
+      <p class="prose">189 days on the platform. The live desk is still the Inbound account, and this week every call session was on it: <b>249 of 249</b>. Seat count did not grow. Three people, the same three as last week. What grew is the work. Store-desk clicks went from 419 to <b>1,169</b>, and almost all of that is Friday.</p>
+      <p class="prose">The good news is specific. They saved <b>18 prompts</b>, each once, each with 11 guidelines and 3 languages. They saved <b>18 automation edits</b> across 7 rules, and left every one of those rules enabled. WhatsApp logged 231 info lines and 0 errors, with no new QR link required. Two knowledge-document posts were accepted. One Google sign-in succeeded. Auth failures on this tenant: 0.</p>
+      <p class="prose">The limit sits next to that. <span class="mono">call_completed</span>, <span class="mono">call_analyzed</span>, automation run events, message batches, credit events, and model generations are still 0 for every tenant. The server counted the calls. The product record did not. A renewal line is 249 handled calls, plus a builder that locks branching.</p>
+      <div class="kpis">
+        <div class="kpi"><div class="val">249</div><div class="cap">Calls handled, Inbound</div><div class="delta flat">First server count since 14 Nov</div></div>
+        <div class="kpi"><div class="val">0</div><div class="cap">Gemini errors</div><div class="delta up">0 beside 13,792 info lines</div></div>
+        <div class="kpi"><div class="val">18</div><div class="cap">Prompt saves</div><div class="delta up">Prior week 0</div></div>
+        <div class="kpi"><div class="val">18</div><div class="cap">Automation saves</div><div class="delta up">Prior week 0</div></div>
+        <div class="kpi"><div class="val">46</div><div class="cap">Branching locks, Friday</div><div class="delta down">Prior week 2</div></div>
+        <div class="kpi"><div class="val">3</div><div class="cap">People on the desk</div><div class="delta flat">Flat. Pageviews recorded 2</div></div>
+      </div>
+    </section>
+
+    <section id="s02">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">02 &#183; Voice reliability</p>
+          <h2>249 sessions. The IVR matched every one.</h2>
+        </div>
+      </div>
+      <p class="prose">Connect rate, talk time, direction, and pipeline tier are absent from the product record. <span class="mono">call_completed</span> is 0 rows for every tenant in this window, so those rates are not computed. The server count is one info line per session: call-session, call-quality, and the IVR each total 249, and all 249 sessions carry the Inbound account id.</p>
+      <p class="prose">Analysis completion is 240 of 249 (96%). The 9 missing lines are spread across the week. The weakest day is Sunday, 15 of 18. That is a small denominator, and it is a different shape from the one-day drop on 10 Nov (47 of 115). Quality matched sessions on every day. Gemini Live logged 13,792 info lines and 0 error, warn, or fatal lines. A code 1011 close did not appear.</p>
+      <p class="prose">WhatsApp adapter info lines are 231, with 0 errors. Messaging dispatch is 462 info lines and 0 errors. Webhooks are 762 info lines and 0 warnings. The last scored call shape on the ledger, through 9 Oct, is still inbound, Gemini Live, platinum, Hindi, Plivo. Direction was not a field on this week&#8217;s log grouping, so that shape was not remeasured. Human transfer was not a separate component in the log breakdown. The last connected transfer on the record is still 24 Aug.</p>
+      <div class="panel">
+        <h3>Sessions by service day</h3>
+        <p class="sub">One series, on purpose. Days run 06:30 to 06:30 UTC and are labeled by the start date. Analysis is in the table, because a 1-call gap is not a second axis. Friday is 11 Dec 06:30 through 12 Dec 06:30, the same stretch as the console storm.</p>
+        <div style="position:relative">
+          <svg class="chart" id="chartVoice" viewBox="0 0 1040 240" role="img" aria-label="Sessions by service day"></svg>
+          <div class="tip" id="tipVoice"></div>
+        </div>
+        <p class="legend"><span><i style="background:var(--cat-blue)"></i>Call sessions</span></p>
+      </div>
+      <div class="panel">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Service day</th>
+                <th class="n">Sessions</th>
+                <th class="n">Analysis</th>
+                <th class="n">Quality</th>
+                <th class="n">IVR</th>
+                <th class="n">WhatsApp</th>
+                <th class="n">Messages</th>
+                <th class="n">Webhooks</th>
+                <th class="n">Gemini</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Sat 5</td><td class="n">27</td><td class="n">27</td><td class="n">27</td><td class="n">27</td><td class="n">26</td><td class="n">52</td><td class="n">87</td><td class="n">1,541</td></tr>
+              <tr><td>Sun 6</td><td class="n">18</td><td class="n">15</td><td class="n">18</td><td class="n">18</td><td class="n">14</td><td class="n">28</td><td class="n">52</td><td class="n">1,046</td></tr>
+              <tr><td>Mon 7</td><td class="n">33</td><td class="n">31</td><td class="n">33</td><td class="n">33</td><td class="n">29</td><td class="n">58</td><td class="n">101</td><td class="n">1,501</td></tr>
+              <tr><td>Tue 8</td><td class="n">35</td><td class="n">33</td><td class="n">35</td><td class="n">35</td><td class="n">31</td><td class="n">62</td><td class="n">107</td><td class="n">2,071</td></tr>
+              <tr><td>Wed 9</td><td class="n">34</td><td class="n">34</td><td class="n">34</td><td class="n">34</td><td class="n">33</td><td class="n">66</td><td class="n">105</td><td class="n">2,092</td></tr>
+              <tr><td>Thu 10</td><td class="n">26</td><td class="n">25</td><td class="n">26</td><td class="n">27</td><td class="n">25</td><td class="n">50</td><td class="n">80</td><td class="n">1,847</td></tr>
+              <tr><td>Fri 11</td><td class="n">76</td><td class="n">75</td><td class="n">76</td><td class="n">75</td><td class="n">73</td><td class="n">146</td><td class="n">230</td><td class="n">3,694</td></tr>
+              <tr><td>Week</td><td class="n">249</td><td class="n">240</td><td class="n">249</td><td class="n">249</td><td class="n">231</td><td class="n">462</td><td class="n">762</td><td class="n">13,792</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p class="prose">Monday&#8217;s service day also holds 4 database fatals, all in the hour 17:00&#8211;18:00 UTC (F33). Quality still matched the 33 sessions. Wednesday&#8217;s service day holds the one call-session warning (F11). Thursday&#8217;s IVR line count is 27 against 26 sessions, and Friday&#8217;s is 75 against 76. The week nets to a match. They opened the softphone twice on Thursday at 12:16, fourteen seconds apart, and placed no browser call. <span class="mono">webrtc_call_placed</span> is 10 across 2 other tenants, so the event exists. This desk did not use it.</p>
+    </section>
+
+    <section id="s03">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">03 &#183; Conversation quality</p>
+          <h2>Grades did not land. The October rate stays in October.</h2>
+        </div>
+      </div>
+      <p class="prose"><span class="mono">call_analyzed</span> is 0 for every tenant. <span class="mono">$ai_generation</span> is 0 for every tenant. There is no sentiment, no resolution rate, and no model cost for this window. The server did dispatch 240 analysis completions. That is the dispatcher running. It is not a grade. When model prices are missing, the cost is unpriced. This week the events themselves are missing, which is a different fact from a cost of zero.</p>
+      <p class="prose">The last grade on the ledger is 98 of 203 analyzed calls marked resolved, as of 9 Oct. That score is a model grading its own transcripts. It compares calls inside the account. It is not this week. Leave 48% off the renewal call.</p>
+      <p class="prose">They did try the in-editor assistant. Autopilot opened twice on prompt <span class="mono">f2d9d30e</span> at 03:35 and 03:43 UTC on Friday, both in edit mode. Both turns completed with status <span class="mono">text</span> (2 turns, then 1). Applicable fields, dropped fields, and tool changes were all 0. A save of that same prompt landed at 04:01. This tenant is 2 of 9 autopilot opens and 2 of 3 completed turns across the project. The try is real. It is not a model bill.</p>
+    </section>
+
+    <section id="s04">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">04 &#183; Findings</p>
+          <h2>Ranked, with owners</h2>
+        </div>
+      </div>
+      <div class="findings">
+
+        <article class="finding degraded">
+          <div class="fhead">
+            <span class="fid">F13</span>
+            <span class="chip sev-degraded">Degraded</span>
+            <span class="chip live">Active now</span>
+            <span class="chip">0 completions, all tenants</span>
+            <span class="chip">64 days</span>
+          </div>
+          <p>The product record of a call is still dark, and the phone is not. From 9 Oct 10:00 UTC through this cutoff, completion, analysis-grade, automation-run, message-batch, credit, and model events are missing for every tenant. This week the server handled 249 sessions on the Inbound desk, the console opened call records all week, and <span class="mono">call_completed</span> is still 0 rows. Brief 249 handled calls. The zero is the event, not the desk.</p>
+          <div class="fix"><b>Fix.</b> MagickVoice platform restores <span class="mono">call_completed</span>, <span class="mono">call_analyzed</span>, <span class="mono">inbound_call_resolved</span>, automation run events, <span class="mono">messages_dispatched</span>, credit events, and <span class="mono">$ai_generation</span>. CS briefs the server count. Owner: MagickVoice platform.</div>
+          <p class="evidence">events 2026-12-05 06:30 to 2026-12-12 06:30, those events: 0 rows, 0 tenants. webrtc_call_completed 107,923 / 7 other tenants, this tenant 0. Loki instant [7d] at 2026-12-12 06:30, call-session info = 249, accountId cc0bd2e4 only.</p>
+        </article>
+
+        <article class="finding degraded">
+          <div class="fhead">
+            <span class="fid">F9</span>
+            <span class="chip sev-degraded">Degraded</span>
+            <span class="chip">Not remeasured</span>
+            <span class="chip">0 connected since 24 Aug</span>
+            <span class="chip">110 days</span>
+          </div>
+          <p>Human transfer still has no connected success on the record. This week&#8217;s orchestrator info breakdown has no transfer component, and <span class="mono">call_completed</span> cannot score escalations. Quiet in that breakdown is an absence of a log stream, not a week of successful transfers, and not a week of failed ones. F1, the September preset failures, stays inside this finding.</p>
+          <div class="fix"><b>Fix.</b> MagickVoice telephony confirms the preset destination is still the right number. CS leaves transfer off this week&#8217;s call. Owner: MagickVoice telephony, then CS.</div>
+          <p class="evidence">ledger last connected transfer 2026-08-24 09:49. This window: no call_completed rows. Orchestrator info by component, instant [7d] at 2026-12-12 06:30: no transfer component.</p>
+        </article>
+
+        <article class="finding friction">
+          <div class="fhead">
+            <span class="fid">F17</span>
+            <span class="chip sev-friction">Friction</span>
+            <span class="chip live">Active now</span>
+            <span class="chip">46 locks, 10 rules</span>
+            <span class="chip">since 3 Oct</span>
+          </div>
+          <p>Branching is still a locked capability, and on Friday they walked into it all afternoon. From 09:02 to 13:37 the gate fired <b>46 times</b> across 10 rules, all <span class="mono">automations.branching</span>. The busiest was <span class="mono">20ac9873</span> (10 locks, 3 saves, 2 actions). <span class="mono">4c5ba6ae</span> took 6 locks and 1 save. Seven rules still saved, 18 edits, every one left enabled with trigger <span class="mono">analysis.ready</span> and conditions on. Three rules were opened against the lock and never saved: <span class="mono">8fe90b18</span>, <span class="mono">378cf812</span>, <span class="mono">1ad0a47a</span>. This tenant is 46 of 67 gates across 7 tenants. The lock is the product. The sends in the log are a different path, and they were clean.</p>
+          <div class="fix"><b>Fix.</b> Product hides branching, or sells it. CS can ask which of the 7 saved rules they meant to change, and whether the 3 unsaved ones are still wanted. Owner: MagickVoice product.</div>
+          <p class="evidence">feature_gate_unavailable gate=automations.branching gate_type=capability n=46, 2026-12-11 09:02:45 to 13:37:02, 10 route ids. automation_updated n=18, all enabled=true, trigger_type=analysis.ready, has_conditions=true. All tenants gates 67 / 7, this tenant 46.</p>
+        </article>
+
+        <article class="finding friction">
+          <div class="fhead">
+            <span class="fid">F31</span>
+            <span class="chip sev-friction">Friction</span>
+            <span class="chip live">Active now</span>
+            <span class="chip">9 rage, 18 dead</span>
+            <span class="chip">saves still landed</span>
+          </div>
+          <p>The prompt pages are a fight, and the saves got through. Prompts took 294 clicks, 18 dead clicks, and 9 rage clicks, from 3 people, against 3 pageviews. Rage returned on Friday across several editors, including <span class="mono">706363d9</span> (4 rage clicks, then a save one minute later) and <span class="mono">073f07ce</span>, <span class="mono">0e8899e2</span>, <span class="mono">a7239d61</span>, and <span class="mono">db1d4592</span> (rage, then a save). The only labeled dead click is <span class="mono">Import JSON</span> on the prompt list at 05:08 on 9 Dec, two events 11 ms apart, one gesture. The 30 Nov fight on <span class="mono">3c605857</span> was not the prompt they saved this week.</p>
+          <div class="fix"><b>Fix.</b> Product looks at the prompt editor and at Import JSON. CS credits 18 landed saves and leaves &#8220;broken prompt&#8221; off the call. Owner: MagickVoice product.</div>
+          <p class="evidence">$rageclick on /app/prompts n=9, $dead_click n=18, $autocapture n=294, $pageview n=3, 2026-12-08 to 2026-12-11. el_text was Import JSON once at 2026-12-09 05:08:45 and null on the other prompt hits. prompt_updated n=18.</p>
+        </article>
+
+        <article class="finding friction">
+          <div class="fhead">
+            <span class="fid">F15</span>
+            <span class="chip sev-friction">Friction</span>
+            <span class="chip live">Active now</span>
+            <span class="chip">1 rejection</span>
+            <span class="chip">after the saves</span>
+          </div>
+          <p>One prompt request was rejected, after the sweep had already landed. HTTP 400 on <span class="mono">/proxy/prompts</span> at 17:12 on Friday. The last <span class="mono">prompt_updated</span> that day was 12:30. The same path returned HTTP 201 once during the week, so a create was accepted. Eighteen updates landed, including prompt <span class="mono">5be1a8cd</span> on Tuesday, the prompt that had been rejected on 3 Dec. Denominator is 1 rejection beside 18 updates and 1 create.</p>
+          <div class="fix"><b>Fix.</b> Product looks at that one 400. CS credits the 18 saves. Owner: MagickVoice product.</div>
+          <p class="evidence">api_error 400 /proxy/prompts n=1 at 2026-12-11 17:12:13. Platform statusCode 400 url=/proxy/prompts n=1, statusCode 201 url=/proxy/prompts n=1. prompt_updated n=18, last at 2026-12-11 12:30:52.</p>
+        </article>
+
+        <article class="finding friction">
+          <div class="fhead">
+            <span class="fid">F26</span>
+            <span class="chip sev-friction">Friction</span>
+            <span class="chip live">Active now</span>
+            <span class="chip">4 dead clicks</span>
+            <span class="chip">reopened</span>
+          </div>
+          <p>Dead clicks returned on the new-call route. Four of them on Friday, at 05:59, 08:32, 11:57, and 11:59, against 10 clicks and 1 person. No rage on that route. The element text was empty. This is smaller than the 9 Nov storm of 37. It is the same page, so the finding keeps its number.</p>
+          <div class="fix"><b>Fix.</b> Product checks the new-call control that takes a click and does nothing. CS treats it as friction on one route, with a denominator of 10 clicks. Owner: MagickVoice product.</div>
+          <p class="evidence">$dead_click route_path=/app/calls/new n=4, 2026-12-11 05:59:49 to 11:59:04, el_text null, account Inbound. $autocapture on calls_new n=10, 1 person. Prior close was 2026-11-21.</p>
+        </article>
+
+        <article class="finding friction">
+          <div class="fhead">
+            <span class="fid">F4</span>
+            <span class="chip sev-friction">Friction</span>
+            <span class="chip">Not remeasured</span>
+            <span class="chip">98 of 203 on 9 Oct</span>
+          </div>
+          <p>The last resolution rate on the ledger is 98 of 203, and it is a model grading its own transcripts. <span class="mono">call_analyzed</span> is 0 for every tenant this week. The 240 server analysis lines are dispatches, not grades.</p>
+          <div class="fix"><b>Fix.</b> CS leaves the October grade in the past until analysis events return. Owner: CS.</div>
+          <p class="evidence">call_analyzed this window: 0 rows, all tenants. Ledger 98 resolved of 203 as of 2026-10-09. Loki analysis-completion-dispatcher info = 240.</p>
+        </article>
+
+        <article class="finding noise">
+          <div class="fhead">
+            <span class="fid">F7</span>
+            <span class="chip sev-noise">Noise</span>
+            <span class="chip live">Active now</span>
+            <span class="chip">126 empty threads</span>
+            <span class="chip">last 12 Dec 06:22</span>
+          </div>
+          <p>Opening a call with no thread still reports HTTP 404. This week that was <b>126 of 127</b> console API errors, from 7 Dec 09:11 through 12 Dec 06:22, which is inside the cutoff. The platform edge agrees: 126 responses with status 404. They were still opening calls on Saturday morning. At this volume the empty thread is the entire error list, and it hides the one real reject.</p>
+          <div class="fix"><b>Fix.</b> Product stops emitting an expected empty thread as <span class="mono">api_error</span>. Owner: MagickVoice product.</div>
+          <p class="evidence">api_error 404 /threads/by-call/:id n=126, 2026-12-07 09:11:13 to 2026-12-12 06:22:52. Platform statusCode 404 n=126 over the same [7d]. All-tenant api_error 20,271 / 17 tenants, this tenant 127.</p>
+        </article>
+
+        <article class="finding noise">
+          <div class="fhead">
+            <span class="fid">F34</span>
+            <span class="chip sev-noise">Noise</span>
+            <span class="chip live">Active now</span>
+            <span class="chip">2 warnings</span>
+            <span class="chip">status 400</span>
+          </div>
+          <p>The phone-number service warned twice, both with status 400. Denominator is 2. The message text did not group. This is a different status from F14, which was a 404 and has stayed closed since 17 Oct. Two warnings are a watch, not a number outage.</p>
+          <div class="fix"><b>Fix.</b> Telephony looks only if a third week shows the same 400. CS leaves it off the call. Owner: MagickVoice telephony.</div>
+          <p class="evidence">Loki instant [7d] at 2026-12-12 06:30, component=byoc-phone-number-service detected_level=warn n=2, grouped status=400. No msg/code label.</p>
+        </article>
+
+        <article class="finding verify">
+          <div class="fhead">
+            <span class="fid">F3</span>
+            <span class="chip sev-verify">Verify</span>
+            <span class="chip live">Active now</span>
+            <span class="chip">273 settlement warns</span>
+            <span class="chip">0 settled, 30 days</span>
+          </div>
+          <p>Settlement still warns about once per call, and the settled event is still missing for everyone. This week the platform logged 273 settlement warnings against 249 sessions, about 1.1 per call, the same ratio as the week ending 14 Nov (597 warns, 561 sessions). From 12 Nov through 12 Dec, <span class="mono">credit_settled</span> is 0 rows for every tenant. Reserved and released are 0 this week for every tenant too. That is an instrumentation gap. It is a reconcile item for billing. It is not a leak, and it is not a customer alarm.</p>
+          <div class="fix"><b>Fix.</b> Billing reconciles the ledger when a statement is needed. Owner: MagickVoice billing.</div>
+          <p class="evidence">Loki settlement-service warn n=273, instant [7d] at 2026-12-12 06:30. credit_settled 2026-11-12 06:30 to 2026-12-12 06:30: 0 rows. This week credit_reserved / credit_released / credit_settled absent for all tenants.</p>
+        </article>
+
+        <article class="finding verify">
+          <div class="fhead">
+            <span class="fid">F33</span>
+            <span class="chip sev-verify">Verify</span>
+            <span class="chip">One hour</span>
+            <span class="chip">4 fatals</span>
+            <span class="chip">7 Dec 17:00 UTC</span>
+          </div>
+          <p>The orchestrator logged 4 fatals, all in the hour ending 18:00 UTC on Monday, all with Postgres code <span class="mono">57P01</span> (the server closed the connection on an administrator command). No component label, no message text. The Monday service day still handled 33 sessions and quality matched. Tuesday handled 35. This is a restart to confirm, not a customer outage.</p>
+          <div class="fix"><b>Fix.</b> Platform confirms the Monday hour was a database restart or failover. CS leaves it off the call unless that review says calls were dropped. Owner: MagickVoice platform.</div>
+          <p class="evidence">Loki detected_level=fatal n=4, grouped code=57P01, instant [7d]. Range [1h] from 2026-12-07 06:30 to 2026-12-08 06:30: all 4 at bucket end 2026-12-07 18:00 UTC. That service day call-session info = 33, call-quality info = 33.</p>
+        </article>
+
+        <article class="finding verify">
+          <div class="fhead">
+            <span class="fid">F11</span>
+            <span class="chip sev-verify">Verify</span>
+            <span class="chip live">Active now</span>
+            <span class="chip">1 warning</span>
+            <span class="chip">Wednesday service day</span>
+          </div>
+          <p>One call-session warning, on the Wednesday service day, with no message, error, or code label. The day still matched: 34 sessions, 34 analyses, 34 IVR lines. It has shown up as a single unlabeled line before. It is not a daily fault.</p>
+          <div class="fix"><b>Fix.</b> Voice reopens it only if it becomes daily. Owner: MagickVoice voice.</div>
+          <p class="evidence">Loki component=call-session detected_level=warn n=1 on the instant [1d] ending 2026-12-10 06:30. Grouped msg/err/reason/code produced an empty label. Week total warn on call-session = 1.</p>
+        </article>
+
+      </div>
+
+      <div class="panel">
+        <h3>Quiet this week, still on the ledger</h3>
+        <p class="sub">These were measured. They did not show up. The weeks of 14 Nov through 5 Dec were not read on the server, so a quiet week is not a closed watch.</p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>ID</th><th>What it was</th><th>This week</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">F19</td><td>Which Gemini Live model is in production</td><td>Model events are 0 for every tenant. Gemini Live itself logged 13,792 info lines. Leave the 3.8 question open.</td></tr>
+              <tr><td class="mono">F20</td><td>Gemini Live close, code 1011</td><td>0 error, warn, or fatal lines on gemini-live, beside 13,792 info lines. A code=1011 filter returned nothing. Last counted was 5 of 561 in the week ending 14 Nov.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Resolved this week</h3>
+        <p class="closed">F16 closed 11 Dec. The open item was &#8220;they open rules and do not save.&#8221; They saved 18 times, on 7 rules, and left them enabled. Run-success events are still dark for every tenant, which stays inside F13. The log path for webhooks and messages was clean, which is the send side, not a substitute for the missing event.</p>
+        <p class="closed">F5 is not a current fault. IVR lines matched sessions for the week, 249 and 249. They did not edit the workflow (the save event is 0 for every tenant, and the IVR list took 3 clicks). The 2-step save from 3 Dec is still the last edit on the ledger.</p>
+        <p class="closed">F24 closed 12 Dec. The 10 Nov one-day gap, 47 of 115 with no analysis completion, did not return. This week is 9 of 249, spread out, worst day 15 of 18 on Sunday.</p>
+        <p class="closed">F25 closed 12 Dec. The 9 Nov IVR shortfall and the 3 call-manager errors did not return. IVR matched the week. Call-manager logged no lines at all.</p>
+        <p class="closed">F32 closed 12 Dec as not repeated. The 3 Dec inbound-config 403 did not return. Phone numbers took 4 clicks and 1 dead click, and platform status codes include no 403. That is a light visit, so this says the refusal did not recur. It does not prove the permission changed.</p>
+        <p class="closed">F10 stays closed, and this week it was measured. WhatsApp adapter info 231, errors 0, no QR event. The session held without a relink. F27 stays closed: platform status codes include no 429. F12 stays closed: no HTTP 500. F14 stays closed: the two phone-number warnings are status 400, tracked as F34, not the old 404. Also still closed: F2, F6, F8, F18, F21, F22, F23, F28, F29, F30.</p>
+      </div>
+    </section>
+
+    <section id="s05">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">05 &#183; Error surface</p>
+          <h2>126 of 127 console errors are an empty thread.</h2>
+        </div>
+      </div>
+      <p class="prose">The console error list and the platform edge tell the same story. 5,185 of 5,315 status-coded platform responses were HTTP 200. Add the one prompt create (201) and the two accepted document posts (202) and the success side is 5,188. The 126 fours are the empty thread. The one 400 is the prompt reject in F15. No 401, 403, 409, 429, 500, or 502 on this tenant&#8217;s platform edge. p95 duration is 50 ms.</p>
+      <div class="panel">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Source</th><th>Status</th><th>Where</th><th class="n">Count</th><th>Last</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Console api_error</td><td class="n">404</td><td class="mono">/threads/by-call/:id</td><td class="n">126</td><td class="mono">12 Dec 06:22</td></tr>
+              <tr><td>Console api_error</td><td class="n">400</td><td class="mono">/proxy/prompts</td><td class="n">1</td><td class="mono">11 Dec 17:12</td></tr>
+              <tr><td>Platform edge</td><td class="n">200</td><td>any path with a status</td><td class="n">5,185</td><td class="mono">week</td></tr>
+              <tr><td>Platform edge</td><td class="n">201</td><td class="mono">/proxy/prompts</td><td class="n">1</td><td class="mono">week</td></tr>
+              <tr><td>Platform edge</td><td class="n">202</td><td class="mono">/proxy/knowledge-bases/documents</td><td class="n">2</td><td class="mono">week</td></tr>
+              <tr><td>Platform edge</td><td class="n">400</td><td class="mono">/proxy/prompts</td><td class="n">1</td><td class="mono">week</td></tr>
+              <tr><td>Platform edge</td><td class="n">404</td><td>matches the empty thread</td><td class="n">126</td><td class="mono">week</td></tr>
+              <tr><td>Orchestrator</td><td class="mono">fatal</td><td class="mono">code 57P01, no component</td><td class="n">4</td><td class="mono">7 Dec 18:00</td></tr>
+              <tr><td>Orchestrator</td><td class="mono">warn</td><td class="mono">call-session, unlabeled</td><td class="n">1</td><td class="mono">Wed service day</td></tr>
+              <tr><td>Platform</td><td class="mono">warn</td><td class="mono">settlement-service</td><td class="n">273</td><td class="mono">week</td></tr>
+              <tr><td>Platform</td><td class="mono">warn</td><td class="mono">byoc-phone-number-service status 400</td><td class="n">2</td><td class="mono">week</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p class="prose">There is no error level on the orchestrator at all, outside those 4 fatals. Gemini, the WhatsApp adapter, messaging dispatch, and webhooks contributed 0 error lines. Super-admin contributed 0 clicks and 0 API errors. The one sign-in, Tuesday 06:20, succeeded. <span class="mono">auth_failed</span> is 0 here and 154 across 2 other tenants.</p>
+    </section>
+
+    <section id="s06">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">06 &#183; Timeline</p>
+          <h2>What happened, in order</h2>
+        </div>
+      </div>
+      <p class="prose">UTC for the console. Voice counts are the service day that starts that morning at 06:30. Older weeks live in the running ledger. The line that still frames the record: call events went dark for every tenant on 9 Oct at 10:00.</p>
+      <ol class="tl">
+        <li>
+          <div class="tldate">Sat 5</div>
+          <div class="tldotwrap"><div class="tldot good"></div></div>
+          <div>27 calls, analysis and IVR matched. Console: 2 pageviews after 07:24, no clicks.</div>
+        </li>
+        <li>
+          <div class="tldate">Sun 6</div>
+          <div class="tldotwrap"><div class="tldot"></div></div>
+          <div>18 calls. Analysis 15 of 18, the short day of the week. No console rows on the UTC date.</div>
+        </li>
+        <li>
+          <div class="tldate">Mon 7</div>
+          <div class="tldotwrap"><div class="tldot accent"></div></div>
+          <div>33 calls, quality matched. 4 Postgres fatals in the hour 17:00&#8211;18:00 UTC (F33). Console started: 3 clicks, 2 empty-thread 404s, 1 person.</div>
+        </li>
+        <li>
+          <div class="tldate">Tue 8</div>
+          <div class="tldotwrap"><div class="tldot good"></div></div>
+          <div>35 calls. Sign-in succeeded at 06:20. At 15:36 they saved prompt <span class="mono">5be1a8cd</span>, 11 guidelines, 3 languages. One dead click on the prompt list at 15:17. One document-ingest line on this service day.</div>
+        </li>
+        <li>
+          <div class="tldate">Wed 9</div>
+          <div class="tldotwrap"><div class="tldot warn"></div></div>
+          <div>34 calls, analysis matched, one unlabeled session warning (F11). At 05:08, still early UTC, a dead click on Import JSON in the prompt list. 26 store clicks, 3 dead, 3 empty-thread 404s.</div>
+        </li>
+        <li>
+          <div class="tldate">Thu 10</div>
+          <div class="tldotwrap"><div class="tldot"></div></div>
+          <div>26 calls. IVR logged 27 lines. Softphone viewed at 12:16, twice, no browser call placed. Console was light: 6 clicks, 1 person. One document-ingest line on this service day.</div>
+        </li>
+        <li>
+          <div class="tldate">Fri 11</div>
+          <div class="tldotwrap"><div class="tldot good"></div></div>
+          <div>Busiest desk, 76 calls, analysis 75, IVR 75. At 03:35 and 03:43, autopilot on prompt <span class="mono">f2d9d30e</span>, two text turns, then a save at 04:01. Through 12:30, 17 prompt saves, each 11 guidelines and 3 languages. From 09:02 to 13:37, branching locked 46 times and 18 automation saves landed (F17). Rage: 9 on prompts, 8 on automations. Four dead clicks on the new-call route (F26). At 17:12, one prompt 400, after the saves (F15).</div>
+        </li>
+        <li>
+          <div class="tldate">Sat 12</div>
+          <div class="tldotwrap"><div class="tldot"></div></div>
+          <div>Through 06:30. 63 store clicks, 10 pageviews, 1 person, 16 empty-thread 404s. Prompt history opened at 05:13 on <span class="mono">febf041b</span>. No new gates, no rage. The cutoff caught them still in the console.</div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="s07">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">07 &#183; Adoption and friction</p>
+          <h2>Same three people. Friday was the whole week.</h2>
+        </div>
+      </div>
+      <p class="prose">Prior week is 28 Nov 06:30 through 5 Dec 06:30. Store-desk means paths under <span class="mono">/app/</span>. Super-admin clicks this week: 0. Last week one of the three people spent 204 clicks there. Seat count is the leading indicator, and it is flat at 3. Intensity is not flat.</p>
+      <div class="panel">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>Measure</th><th class="n">5&#8211;12 Dec</th><th class="n">28 Nov&#8211;5 Dec</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>People, any event</td><td class="n">3</td><td class="n">3</td></tr>
+              <tr><td>People with a pageview</td><td class="n">2</td><td class="n">3</td></tr>
+              <tr><td>Store-desk clicks</td><td class="n">1,169</td><td class="n">419</td></tr>
+              <tr><td>Pageviews</td><td class="n">60</td><td class="n">56</td></tr>
+              <tr><td>Dead clicks</td><td class="n">31</td><td class="n">19</td></tr>
+              <tr><td>Rage clicks</td><td class="n">17</td><td class="n">8</td></tr>
+              <tr><td>API errors</td><td class="n">127</td><td class="n">63</td></tr>
+              <tr><td>Branching locks</td><td class="n">46</td><td class="n">2</td></tr>
+              <tr><td>Prompt saves</td><td class="n">18</td><td class="n">0</td></tr>
+              <tr><td>Automation saves</td><td class="n">18</td><td class="n">0</td></tr>
+              <tr><td>Server sessions</td><td class="n">249</td><td class="n">not read</td></tr>
+              <tr><td>call_completed, all tenants</td><td class="n">0</td><td class="n">0</td></tr>
+              <tr><td>Super-admin clicks</td><td class="n">0</td><td class="n">204</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Store-desk clicks, UTC dates</h3>
+        <p class="sub">One series. 5 Dec starts at 06:30 and 12 Dec ends at 06:30, so those two columns are partial. 6 Dec had no rows and is drawn as zero. Friday is 1,039 of the 1,169 clicks. Pageviews undercount (60 views against 1,169 clicks), which is why this chart is clicks.</p>
+        <div style="position:relative">
+          <svg class="chart" id="chartClicks" viewBox="0 0 1040 240" role="img" aria-label="Daily store-desk clicks"></svg>
+          <div class="tip" id="tipClicks"></div>
+        </div>
+        <p class="legend"><span><i style="background:var(--cat-blue)"></i>Store-desk clicks</span></p>
+      </div>
+      <div class="panel">
+        <h3>Console API errors, same dates</h3>
+        <p class="sub">Separate chart. A shared axis would flatten 105 errors under a day of 1,039 clicks. 126 of the week&#8217;s 127 errors are empty-thread 404s. The charts are separate because the magnitudes are.</p>
+        <div style="position:relative">
+          <svg class="chart tall" id="chartApi" viewBox="0 0 1040 180" role="img" aria-label="Daily console API errors"></svg>
+          <div class="tip" id="tipApi"></div>
+        </div>
+        <p class="legend"><span><i style="background:var(--cat-orange)"></i>Console API errors</span></p>
+      </div>
+
+      <div class="panel">
+        <h3>Where the clicks landed</h3>
+        <p class="sub">Dead and rage sit on the prompt editor and the automation editor. The calls list is busy, and it is not a fight: 3 dead clicks across 280 clicks and 46 views.</p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Area</th><th class="n">Clicks</th><th class="n">Views</th><th class="n">Dead</th><th class="n">Rage</th><th class="n">People</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">/app/prompts</td><td class="n">294</td><td class="n">3</td><td class="n">18</td><td class="n">9</td><td class="n">3</td></tr>
+              <tr><td class="mono">/app/calls</td><td class="n">280</td><td class="n">46</td><td class="n">3</td><td class="n">0</td><td class="n">3</td></tr>
+              <tr><td class="mono">/app/automations</td><td class="n">252</td><td class="n">0</td><td class="n">1</td><td class="n">8</td><td class="n">2</td></tr>
+              <tr><td class="mono">/app/calls/:id</td><td class="n">166</td><td class="n">1</td><td class="n">2</td><td class="n">0</td><td class="n">3</td></tr>
+              <tr><td class="mono">/app/messaging</td><td class="n">127</td><td class="n">7</td><td class="n">2</td><td class="n">0</td><td class="n">1</td></tr>
+              <tr><td class="mono">other /app</td><td class="n">33</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">3</td></tr>
+              <tr><td class="mono">/app/calls/new</td><td class="n">10</td><td class="n">0</td><td class="n">4</td><td class="n">0</td><td class="n">1</td></tr>
+              <tr><td class="mono">/app/phone-numbers</td><td class="n">4</td><td class="n">0</td><td class="n">1</td><td class="n">0</td><td class="n">1</td></tr>
+              <tr><td class="mono">/app/ivr</td><td class="n">3</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">1</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p class="prose">Two of the messaging dead clicks landed on the text of a follow-up message, so the click target was the body rather than a control. The words of those messages are left out of this report. Automations recorded 0 pageviews against 252 clicks. Pageviews undercount on this desk, the same as prior weeks.</p>
+
+      <details class="appendix">
+        <summary>Daily console table, UTC dates</summary>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th class="n">Clicks</th>
+                <th class="n">Views</th>
+                <th class="n">People</th>
+                <th class="n">Dead</th>
+                <th class="n">Rage</th>
+                <th class="n">API</th>
+                <th class="n">Gates</th>
+                <th class="n">Prompts</th>
+                <th class="n">Autos</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">2026-12-05</td><td class="n">0</td><td class="n">2</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+              <tr><td class="mono">2026-12-06</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+              <tr><td class="mono">2026-12-07</td><td class="n">3</td><td class="n">3</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">2</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+              <tr><td class="mono">2026-12-08</td><td class="n">32</td><td class="n">1</td><td class="n">2</td><td class="n">1</td><td class="n">0</td><td class="n">1</td><td class="n">0</td><td class="n">1</td><td class="n">0</td></tr>
+              <tr><td class="mono">2026-12-09</td><td class="n">26</td><td class="n">2</td><td class="n">2</td><td class="n">3</td><td class="n">0</td><td class="n">3</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+              <tr><td class="mono">2026-12-10</td><td class="n">6</td><td class="n">0</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+              <tr><td class="mono">2026-12-11</td><td class="n">1,039</td><td class="n">40</td><td class="n">2</td><td class="n">27</td><td class="n">17</td><td class="n">105</td><td class="n">46</td><td class="n">17</td><td class="n">18</td></tr>
+              <tr><td class="mono">2026-12-12</td><td class="n">63</td><td class="n">10</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">16</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <section id="s08">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">08 &#183; Recommendation</p>
+          <h2>What to do, in order</h2>
+        </div>
+      </div>
+      <div class="recs">
+        <div class="rec"><div class="rn">1</div><div>Open the renewal conversation on 249 handled calls, an IVR on every one, and a clean WhatsApp log. Credit the Friday sweep: 18 prompt saves and 18 automation saves, rules left enabled.<div class="owner">Owner: CS</div></div></div>
+        <div class="rec"><div class="rn">2</div><div>Branching locked 46 times on Friday while they were editing 10 rules. Hide the control, or sell it. Ask which of the 7 saved rules they meant to change.<div class="owner">Owner: MagickVoice product, then CS</div></div></div>
+        <div class="rec"><div class="rn">3</div><div>Leave two numbers off the call. Call events are 0 for every tenant, and the desk was not quiet. The October resolution rate, 98 of 203, is a model grade from 9 Oct.<div class="owner">Owner: CS</div></div></div>
+        <div class="rec"><div class="rn">4</div><div>Stop recording an empty call thread as an API error. It is 126 of 127 console errors and it was still firing at 06:22 on Saturday.<div class="owner">Owner: MagickVoice product</div></div></div>
+        <div class="rec"><div class="rn">5</div><div>Restore the product events for calls, grades, automation runs, messages, credits, and models. The server already shows the desk. The record the account team reads does not. 64 days.<div class="owner">Owner: MagickVoice platform</div></div></div>
+        <div class="rec"><div class="rn">6</div><div>Look at the prompt editor. Rage returned and the saves still landed, including one minute after a rage click. One HTTP 400 at 17:12 and one dead click on Import JSON are the concrete rejects.<div class="owner">Owner: MagickVoice product</div></div></div>
+        <div class="rec"><div class="rn">7</div><div>Reconcile credits against the ledger. 273 settlement warnings, and 0 settled events for every tenant over 30 days. That is instrumentation. It is not a leaking balance.<div class="owner">Owner: MagickVoice billing</div></div></div>
+        <div class="rec"><div class="rn">8</div><div>Confirm the Monday 17:00 UTC hour was a database restart. Four fatals, code 57P01, and the desk kept matching quality. Transfer and the two phone-number 400s stay off the customer call.<div class="owner">Owner: MagickVoice platform, telephony on watch</div></div></div>
+      </div>
+    </section>
+
+    <section id="s09">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">09 &#183; Method</p>
+          <h2>What these numbers can and cannot say</h2>
+        </div>
+      </div>
+      <ul class="method">
+        <li>Eighteenth weekly run. Tenant <span class="mono">b741952f-e815-430b-8136-8b4b59070a3e</span>, created 2026-06-06, 189 days at this cutoff. The Inbound account <span class="mono">cc0bd2e4-388e-4512-bb5e-1a0b41996f81</span> owns all 249 call sessions. Identity was already on the ledger. It was rechecked because the logs were readable again, and the account set on the call path did not change.</li>
+        <li>Both sources cover the same seven days: 2026-12-05 06:30:00 UTC inclusive through 2026-12-12 06:30:00 UTC exclusive. PostHog project 454290, timezone UTC. Loki datasource <span class="mono">grafanacloud-logs</span>. Prometheus datasource <span class="mono">grafanacloud-prom</span>.</li>
+        <li>Prometheus was checked once: <span class="mono">count by (__name__) ({tenant=~&quot;.+&quot;})</span> at the cutoff returned no series. No metric carries a tenant label. Voice numbers are log lines, not Prometheus.</li>
+        <li>A session is one <span class="mono">call-session</span> info line. Quality matches that count on every day, which is why the line count is treated as sessions. Detail came from metadata grouping. Raw log lines were not pulled. Where a message key did not group, the report says the label was empty.</li>
+        <li>Service days are 06:30 to 06:30 UTC, from an instant <span class="mono">[1d]</span> at each boundary. The console chart uses UTC calendar dates. 5 Dec and 12 Dec are partial. 6 Dec had no console rows and is padded as zero. The two charts are not on one axis.</li>
+        <li>The prior-week column is the previous calendar week, 28 Nov 06:30 through 5 Dec 06:30, re-queried this run. It is not a 14-day blend. Server logs for 14 Nov through 5 Dec were not read. The last server week before this one remains 7&#8211;14 Nov on the ledger (561 sessions). This week is not a drop from 561.</li>
+        <li>The 30-day credit baseline is 12 Nov 06:30 through 12 Dec 06:30. It is a baseline, not this customer&#8217;s usage. <span class="mono">credit_settled</span> is 0 rows for every tenant. Settlement warnings are not a leaking balance.</li>
+        <li>There is no saved metric catalog for this project. Every figure is a one-off count from the queries named on the cards.</li>
+        <li>Resolution rate and sentiment, when they exist, are a model grading its own transcripts. They do not exist this week. Gemini cost is unpriced when the generation event is missing. It is not zero.</li>
+        <li>Pageviews undercount. Clicks land on routes that record no pageview. People are <span class="mono">person_id</span> counts. Caller numbers and message text are not in this report. The two messaging dead clicks are described only as clicks on message text.</li>
+        <li>An error count of zero is checked against the all-tenant baseline for the same window before it is called a fix. <span class="mono">call_completed</span> at zero is the pipe. The 249 sessions are the desk. F20 is quiet beside 13,792 Gemini lines, and the unread weeks before this one keep that watch open.</li>
+      </ul>
+    </section>
+  </div>
+  <script>
+    (function () {
+      var VOICE = [
+        { label: "Sat 5", sessions: 27 },
+        { label: "Sun 6", sessions: 18 },
+        { label: "Mon 7", sessions: 33 },
+        { label: "Tue 8", sessions: 35 },
+        { label: "Wed 9", sessions: 34 },
+        { label: "Thu 10", sessions: 26 },
+        { label: "Fri 11", sessions: 76 }
+      ];
+      var DAYS = [
+        { label: "5 Dec", clicks: 0, api: 0 },
+        { label: "6 Dec", clicks: 0, api: 0 },
+        { label: "7 Dec", clicks: 3, api: 2 },
+        { label: "8 Dec", clicks: 32, api: 1 },
+        { label: "9 Dec", clicks: 26, api: 3 },
+        { label: "10 Dec", clicks: 6, api: 0 },
+        { label: "11 Dec", clicks: 1039, api: 105 },
+        { label: "12 Dec", clicks: 63, api: 16 }
+      ];
+
+      function css(name) {
+        return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      }
+      function svgEl(n, a) {
+        var e = document.createElementNS("http://www.w3.org/2000/svg", n);
+        for (var k in a) e.setAttribute(k, a[k]);
+        return e;
+      }
+      function roundRect(x, y, w, h, r) {
+        var rr = Math.min(r, w / 2, h / 2);
+        if (h <= 0 || w <= 0) return "";
+        return "M" + (x + rr) + "," + y +
+          " H" + (x + w - rr) +
+          " Q" + (x + w) + "," + y + " " + (x + w) + "," + (y + rr) +
+          " V" + (y + h) +
+          " H" + x +
+          " V" + (y + rr) +
+          " Q" + x + "," + y + " " + (x + rr) + "," + y + " Z";
+      }
+
+      function bars(svgId, tipId, rows, key, color, maxY, height, seriesName) {
+        var svg = document.getElementById(svgId);
+        var tip = document.getElementById(tipId);
+        while (svg.firstChild) svg.removeChild(svg.firstChild);
+        var W = 1040, H = height, L = 48, R = 16, T = 22, B = 32;
+        var innerW = W - L - R, innerH = H - T - B;
+        var n = rows.length;
+        var groupW = innerW / n;
+        var barW = Math.min(groupW - 18, 56);
+        var ink = css("--ink") || "#0d1211";
+        var ink3 = css("--ink-3") || "#7f8a87";
+        var grid = css("--grid") || "#e8ebe9";
+
+        for (var g = 0; g <= 4; g++) {
+          var gy = T + innerH - (innerH * g / 4);
+          svg.appendChild(svgEl("line", { x1: L, x2: W - R, y1: gy, y2: gy, stroke: grid, "stroke-width": 1 }));
+          var tx = svgEl("text", {
+            x: L - 8, y: gy + 4, "text-anchor": "end", fill: ink3,
+            "font-size": 11, "font-family": "ui-monospace, SFMono-Regular, Menlo, monospace"
+          });
+          tx.textContent = String(Math.round(maxY * g / 4));
+          svg.appendChild(tx);
+        }
+        rows.forEach(function (row, i) {
+          var v = row[key];
+          var bh = maxY ? (v / maxY) * innerH : 0;
+          var x = L + i * groupW + (groupW - barW) / 2;
+          var y = T + innerH - bh;
+          if (bh > 0) {
+            var p = svgEl("path", { d: roundRect(x, y, barW, bh, 4), fill: color });
+            p.addEventListener("mousemove", function (ev) {
+              tip.style.display = "block";
+              tip.textContent = row.label + " \u00b7 " + seriesName + " " + v;
+              var rect = svg.getBoundingClientRect();
+              tip.style.left = (ev.clientX - rect.left) + "px";
+              tip.style.top = (ev.clientY - rect.top) + "px";
+            });
+            p.addEventListener("mouseleave", function () { tip.style.display = "none"; });
+            svg.appendChild(p);
+          }
+          var inside = bh >= 18;
+          var lab = svgEl("text", {
+            x: x + barW / 2,
+            y: inside ? y + 14 : Math.max(y - 6, 12),
+            "text-anchor": "middle",
+            fill: inside ? "#ffffff" : ink,
+            "font-size": 11,
+            "font-family": "ui-monospace, SFMono-Regular, Menlo, monospace"
+          });
+          lab.textContent = String(v);
+          svg.appendChild(lab);
+          var lx = svgEl("text", {
+            x: L + i * groupW + groupW / 2,
+            y: H - 10,
+            "text-anchor": "middle",
+            fill: ink3,
+            "font-size": 11,
+            "font-family": "ui-monospace, SFMono-Regular, Menlo, monospace"
+          });
+          lx.textContent = row.label;
+          svg.appendChild(lx);
+        });
+      }
+
+      function draw() {
+        var blue = css("--cat-blue") || "#2a78d6";
+        var orange = css("--cat-orange") || "#eb6834";
+        bars("chartVoice", "tipVoice", VOICE, "sessions", blue, 80, 240, "sessions");
+        bars("chartClicks", "tipClicks", DAYS, "clicks", blue, 1200, 240, "clicks");
+        bars("chartApi", "tipApi", DAYS, "api", orange, 120, 180, "api errors");
+      }
+
+      var btn = document.getElementById("themeBtn");
+      function applyTheme(t) {
+        if (t) document.documentElement.setAttribute("data-theme", t);
+        else document.documentElement.removeAttribute("data-theme");
+        requestAnimationFrame(draw);
+      }
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme");
+        if (cur === "dark") applyTheme("light");
+        else if (cur === "light") applyTheme(null);
+        else applyTheme(window.matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark");
+      });
+      window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function () {
+        if (!document.documentElement.getAttribute("data-theme")) draw();
+      });
+      draw();
+    })();
+  </script>
+</body>
+</html>

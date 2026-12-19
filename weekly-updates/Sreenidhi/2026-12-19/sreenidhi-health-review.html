@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Sreenidhi Health Review</title>
+  <meta name="description" content="Sreenidhi placed no calls and opened no console session from 12 Dec to 19 Dec 2026. The dedicated tenant left zero product events and zero server lines.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232a78d6'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='white' font-family='system-ui' font-size='16' font-weight='700'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+    :root {
+      --plane:#f4f6f5;
+      --surface:#ffffff;
+      --surface-2:#fafbfa;
+      --ink:#0d1211;
+      --ink-2:#555e5b;
+      --ink-3:#7f8a87;
+      --rule:#e2e6e4;
+      --rule-strong:#c8cfcc;
+      --grid:#e8ebe9;
+      --accent:#2a78d6;
+      --cat-blue:#2a78d6;
+      --cat-orange:#eb6834;
+      --cat-aqua:#1baf7a;
+      --good:#0ca30c;
+      --warning:#fab219;
+      --serious:#ec835a;
+      --critical:#d03b3b;
+      --good-text:#0ca30c;
+      --warning-text:#8a6000;
+      --serious-text:#a94f26;
+      --critical-text:#d03b3b;
+      --shadow: 0 1px 0 rgba(13,18,17,.04);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --plane:#0e1211;
+        --surface:#181c1b;
+        --surface-2:#1d2221;
+        --ink:#f1f4f3;
+        --ink-2:#a6b0ac;
+        --ink-3:#7f8a87;
+        --rule:#272d2b;
+        --rule-strong:#39413e;
+        --grid:#242a28;
+        --accent:#3987e5;
+        --cat-blue:#3987e5;
+        --cat-orange:#d95926;
+        --cat-aqua:#199e70;
+        --good-text:#0ca30c;
+        --warning-text:#fab219;
+        --serious-text:#ec835a;
+        --critical-text:#d03b3b;
+        --shadow: 0 1px 0 rgba(0,0,0,.35);
+      }
+    }
+    :root[data-theme="dark"] {
+      --plane:#0e1211;
+      --surface:#181c1b;
+      --surface-2:#1d2221;
+      --ink:#f1f4f3;
+      --ink-2:#a6b0ac;
+      --ink-3:#7f8a87;
+      --rule:#272d2b;
+      --rule-strong:#39413e;
+      --grid:#242a28;
+      --accent:#3987e5;
+      --cat-blue:#3987e5;
+      --cat-orange:#d95926;
+      --cat-aqua:#199e70;
+      --good-text:#0ca30c;
+      --warning-text:#fab219;
+      --serious-text:#ec835a;
+      --critical-text:#d03b3b;
+      --shadow: 0 1px 0 rgba(0,0,0,.35);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--plane);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 32px 24px 80px; }
+    .prose { max-width: 68ch; }
+    .mono, .eyebrow, .chip, .evidence, th, .idchip, .tick, .delta, .fid {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    }
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      font-size: 11px;
+      color: var(--ink-3);
+      margin: 0 0 8px;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      letter-spacing: -.032em;
+      line-height: 1.1;
+      margin: 0 0 12px;
+      font-weight: 650;
+    }
+    h2 {
+      font-size: 1.35rem;
+      letter-spacing: -.02em;
+      margin: 0 0 8px;
+      font-weight: 650;
+    }
+    h3 { font-size: 1rem; margin: 0 0 6px; font-weight: 650; }
+    p { margin: 0 0 12px; }
+    a { color: var(--accent); }
+    .mast {
+      display: flex; justify-content: space-between; gap: 24px; align-items: flex-start;
+      margin-bottom: 28px;
+    }
+    .thesis { color: var(--ink-2); font-size: 1.05rem; max-width: 68ch; }
+    .tools { display: flex; gap: 8px; flex-shrink: 0; }
+    button.theme {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      border-radius: 8px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font: inherit;
+      font-size: 13px;
+    }
+    .idrow { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
+    .idchip {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      letter-spacing: .04em;
+      color: var(--ink-2);
+      font-variant-numeric: tabular-nums;
+    }
+    .meta { font-size: 12px; color: var(--ink-3); margin-top: 8px; }
+    .rail {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 28px 0 40px;
+    }
+    .vcell {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 16px 16px 14px;
+      box-shadow: var(--shadow);
+    }
+    .vtop { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .vstate {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      font-size: 11px;
+    }
+    .vlabel { font-size: 13px; color: var(--ink-3); margin-bottom: 6px; }
+    .vnote { font-size: 13.5px; color: var(--ink-2); margin: 0; line-height: 1.45; }
+    section { margin: 48px 0; }
+    .sec-head { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 16px; }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+      gap: 12px;
+      margin: 20px 0 28px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .kpi .val {
+      font-size: 1.85rem;
+      font-weight: 650;
+      letter-spacing: -.03em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .kpi .cap { font-size: 12.5px; color: var(--ink-3); margin-top: 6px; }
+    .delta {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-top: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .delta.up { color: var(--good-text); }
+    .delta.down { color: var(--serious-text); }
+    .delta.flat { color: var(--ink-3); }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 18px 18px 12px;
+      margin: 16px 0;
+      position: relative;
+    }
+    .panel h3 { color: var(--ink); }
+    .sub { font-size: 13px; color: var(--ink-3); margin: 0 0 12px; }
+    .chart { width: 100%; height: 240px; display: block; }
+    .chart.tall { height: 220px; }
+    .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--ink-2); margin: 8px 0 0; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 13.5px; }
+    th {
+      text-align: left;
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      font-size: 10.5px;
+      color: var(--ink-3);
+      font-weight: 500;
+      border-bottom: 1px solid var(--rule-strong);
+      padding: 8px 10px;
+    }
+    td { padding: 8px 10px; border-bottom: 1px solid var(--rule); }
+    td.n, th.n { text-align: right; }
+    tr:hover td { background: var(--surface-2); }
+    .findings { display: flex; flex-direction: column; gap: 12px; }
+    .finding {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 16px 18px 14px 18px;
+      border-left: 4px solid var(--rule-strong);
+    }
+    .finding.critical { border-left-color: var(--critical); }
+    .finding.degraded { border-left-color: var(--serious); }
+    .finding.friction { border-left-color: var(--warning); }
+    .finding.noise { border-left-color: var(--ink-3); }
+    .finding.verify { border-left-color: var(--accent); }
+    .fhead { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+    .fid { font-size: 12px; letter-spacing: .08em; color: var(--ink-2); }
+    .chip {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      border-radius: 999px;
+      padding: 3px 8px;
+      border: 1px solid var(--rule);
+      color: var(--ink-2);
+    }
+    .chip.sev-critical { color: var(--critical-text); border-color: var(--critical); }
+    .chip.sev-degraded { color: var(--serious-text); border-color: var(--serious); }
+    .chip.sev-friction { color: var(--warning-text); border-color: var(--warning); }
+    .chip.sev-noise { color: var(--ink-3); }
+    .chip.sev-verify { color: var(--accent); border-color: var(--accent); }
+    .chip.live { color: var(--serious-text); }
+    .chip.resolved { color: var(--good-text); }
+    .fix {
+      background: var(--surface-2);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 14px;
+      margin: 10px 0;
+    }
+    .fix b { font-weight: 650; }
+    .evidence {
+      font-size: 11.5px;
+      color: var(--ink-3);
+      margin: 8px 0 0;
+      word-break: break-word;
+    }
+    .tl { list-style: none; margin: 0; padding: 0; }
+    .tl li {
+      display: grid;
+      grid-template-columns: 92px 16px 1fr;
+      gap: 12px;
+      padding: 0 0 18px;
+    }
+    .tldate {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      color: var(--ink-3);
+      text-align: right;
+      padding-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .tldotwrap { position: relative; }
+    .tldotwrap:before {
+      content: "";
+      position: absolute;
+      left: 6px; top: 10px; bottom: -18px;
+      width: 1px;
+      background: var(--rule-strong);
+    }
+    .tl li:last-child .tldotwrap:before { display: none; }
+    .tldot {
+      width: 13px; height: 13px; border-radius: 50%;
+      background: var(--surface);
+      border: 2px solid var(--ink-3);
+      position: relative; z-index: 1; margin-top: 4px;
+    }
+    .tldot.good { border-color: var(--good); }
+    .tldot.warn { border-color: var(--warning); }
+    .tldot.serious { border-color: var(--serious); }
+    .tldot.accent { border-color: var(--accent); }
+    .recs { display: flex; flex-direction: column; gap: 10px; }
+    .rec {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 12px;
+    }
+    .rn {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 650;
+    }
+    .owner { font-size: 12.5px; color: var(--ink-3); margin-top: 4px; }
+    details.appendix {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-top: 16px;
+    }
+    details.appendix summary { cursor: pointer; font-weight: 650; }
+    .tip {
+      position: absolute;
+      pointer-events: none;
+      background: var(--ink);
+      color: var(--plane);
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      transform: translate(-50%, -120%);
+      display: none;
+      z-index: 5;
+    }
+    .method li { margin-bottom: 6px; }
+    @media (max-width: 860px) {
+      .rail { grid-template-columns: 1fr 1fr; }
+      .mast { flex-direction: column; }
+      .tl li { grid-template-columns: 72px 16px 1fr; }
+    }
+    @media (max-width: 560px) {
+      .rail { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="mast">
+      <div>
+        <p class="eyebrow">Customer health review &#183; dedicated &#183; week 16</p>
+        <h1>Sreenidhi</h1>
+        <p class="thesis">Nobody opened this tenant. From 12 Dec 05:35 UTC to 19 Dec 05:35 UTC the dedicated account left 0 product events and 0 server lines. Last week one person passed through the organization switcher for 4.2 seconds. This week even that did not happen. No calls, no messages, no automations, and no errors.</p>
+        <div class="idrow">
+          <span class="idchip">tenant 474a3882-b176-4135-95a6-059d7c1061f7</span>
+          <span class="idchip">Default 2561527b</span>
+          <span class="idchip">Sreenidhi_vijayawada db5c9cfe</span>
+          <span class="idchip">111 days on platform</span>
+          <span class="idchip">created 2026-08-30</span>
+        </div>
+        <p class="meta mono">window 2026-12-12 05:35 UTC &#8594; 2026-12-19 05:35 UTC &#183; PostHog + Loki &#183; same 7 days</p>
+      </div>
+      <div class="tools">
+        <button class="theme" type="button" id="themeBtn" aria-label="Toggle color theme">Theme</button>
+      </div>
+    </header>
+
+    <div class="rail" aria-label="Component verdicts">
+      <div class="vcell">
+        <div class="vtop"><span class="dot" style="background:var(--warning)"></span><span class="vstate" style="color:var(--warning-text)">Idle</span></div>
+        <div class="vlabel">Voice</div>
+        <p class="vnote">0 WebRTC calls here. 41,525 completions on 7 other tenants, so the event is alive and this account did not use it. Last AI blast remains 31 Aug, 110 days ago.</p>
+      </div>
+      <div class="vcell">
+        <div class="vtop"><span class="dot" style="background:var(--warning)"></span><span class="vstate" style="color:var(--warning-text)">Quiet</span></div>
+        <div class="vlabel">Platform</div>
+        <p class="vnote">0 platform lines and 0 orchestrator lines for this tenant. Last week&#8217;s 16 HTTP 200s are not this week&#8217;s health. Dedicated servers themselves logged traffic for other tenants.</p>
+      </div>
+      <div class="vcell">
+        <div class="vtop"><span class="dot" style="background:var(--warning)"></span><span class="vstate" style="color:var(--warning-text)">Unused</span></div>
+        <div class="vlabel">Automations</div>
+        <p class="vnote">No trigger, no completion, no message dispatch. Those event names are also 0 for every tenant, so unused and uninstrumented look the same. Nobody opened the console to try.</p>
+      </div>
+      <div class="vcell">
+        <div class="vtop"><span class="dot" style="background:var(--warning)"></span><span class="vstate" style="color:var(--warning-text)">Absent</span></div>
+        <div class="vlabel">Console</div>
+        <p class="vnote">0 pageviews, 0 persons, 0 dead clicks, 0 console API errors. The dedicated host had 84 pageviews across 4 other tenants. This tenant was not one of them.</p>
+      </div>
+    </div>
+
+    <section id="s01">
+      <div class="sec-head">
+        <h2>01 &#183; Where they stand</h2>
+      </div>
+      <p class="prose">111 days on the platform. Voice has not run since 31 Aug, and the static factory has not finished a job since 13 Sep. This week does not show a broken call path. It shows an account that nobody opened. The story is adoption, not an outage.</p>
+      <div class="kpis">
+        <div class="kpi">
+          <div class="val">0</div>
+          <div class="cap">WebRTC calls completed</div>
+          <div class="delta flat">prior 7 days also 0</div>
+        </div>
+        <div class="kpi">
+          <div class="val">0</div>
+          <div class="cap">Talk minutes</div>
+          <div class="delta flat">denominator 0</div>
+        </div>
+        <div class="kpi">
+          <div class="val">0</div>
+          <div class="cap">Platform server lines</div>
+          <div class="delta down">prior week 16 HTTP 200</div>
+        </div>
+        <div class="kpi">
+          <div class="val">0</div>
+          <div class="cap">Console persons</div>
+          <div class="delta down">prior week 1, for 4.2 s</div>
+        </div>
+        <div class="kpi">
+          <div class="val">0</div>
+          <div class="cap">Product events on this tenant</div>
+          <div class="delta down">prior week 11 switcher events</div>
+        </div>
+        <div class="kpi">
+          <div class="val">0</div>
+          <div class="cap">Credits settled</div>
+          <div class="delta flat">30-day baseline empty</div>
+        </div>
+      </div>
+      <p class="prose">The good news is specific. Dedicated platform logs exist this week, 152,884 lines with no tenant filter, and dedicated orchestrator logs exist, 357,786 lines. This tenant id matches none of them. Product events are also live: 228,718 events in the window, last one at 2026-12-18T16:29:07Z. A zero here is this account sitting still, not the project going dark.</p>
+      <p class="prose">The prior seven days are not empty. They hold the 9 Dec switcher visit: 11 events, 1 grouped pageview, and 16 successful shell reads. That visit is last week&#8217;s story. It is the comparison, not this week&#8217;s usage.</p>
+    </section>
+
+    <section id="s02">
+      <div class="sec-head">
+        <h2>02 &#183; Voice reliability</h2>
+      </div>
+      <p class="prose">WebRTC initiated 0, completed 0, placed 0, failed 0, rejected 0. Inbound resolutions 0. A connect rate is not computed. The denominator is 0. There is no pipeline, provider, or direction split, and no call reached the 300 second cap, because there were no calls.</p>
+      <p class="prose">The live call event elsewhere is <span class="mono">webrtc_call_completed</span>: 41,525 across 7 other tenants, and <span class="mono">webrtc_call_initiated</span>: 38,887 across the same 7. <span class="mono">call_completed</span>, <span class="mono">call_initiated</span>, <span class="mono">call_analyzed</span>, and <span class="mono">call_queued</span> are 0 for every tenant this week, so those older names are not the check. A test call on this account would show up in the WebRTC events. The August connect rate, 18.5% with 510 calls never connected, is 110 days old. It is not a failure observed in this window. WebRTC rejections elsewhere this week are 0 on this tenant. Do not brief another account&#8217;s rejections as this one.</p>
+      <div class="panel">
+        <h3>WebRTC calls completed by day</h3>
+        <p class="sub">Missing days are padded to zero. Sat 12 starts at 05:35 UTC and Sat 19 ends at 05:35 UTC. This chart is separate from the server-line chart below so a quiet console cannot hide a week of call zeros, and a week of call zeros cannot hide a quiet console.</p>
+        <svg class="chart tall" id="chartCalls" viewBox="0 0 1040 200" role="img" aria-label="Daily WebRTC calls completed, all zero"></svg>
+        <div class="tip" id="tipCalls"></div>
+        <div class="legend"><span><i style="background:var(--cat-blue)"></i>webrtc_call_completed</span></div>
+      </div>
+      <div class="panel">
+        <h3>Platform server lines by day</h3>
+        <p class="sub">This tenant only. Every day is 0, including HTTP 200, HTTP 4xx, and HTTP 5xx. The number on each bar is the count. Last week&#8217;s single hour of 16 reads is outside this window.</p>
+        <svg class="chart" id="chartHttp" viewBox="0 0 1040 240" role="img" aria-label="Daily platform server lines, all zero"></svg>
+        <div class="tip" id="tipHttp"></div>
+        <div class="legend"><span><i style="background:var(--cat-blue)"></i>platform lines</span></div>
+      </div>
+    </section>
+
+    <section id="s03">
+      <div class="sec-head">
+        <h2>03 &#183; Conversation quality</h2>
+      </div>
+      <p class="prose">Nothing to grade. <span class="mono">call_analyzed</span> is 0 for every tenant. <span class="mono">dialer_call_analyzed</span> did run, 443 times across 6 other tenants, and 0 times here. The 31 Aug resolution rate, about 21%, is still the last score on file. That score is a model grading its own transcripts. It compares calls inside the account. It is not a customer-confirmed outcome, and it was not refreshed.</p>
+      <p class="prose"><span class="mono">$ai_generation</span> is 0 for every tenant this week, so there is no priced spend and no unpriced spend to report. Gemini Live stays unpriced in PostHog when it appears. It did not appear. Absent rows are not a zero-dollar bill.</p>
+    </section>
+
+    <section id="s04">
+      <div class="sec-head">
+        <h2>04 &#183; Findings</h2>
+      </div>
+      <p class="prose">Nothing failed in this window, because nothing ran. These cards are the open ledger, each remeasured. A quiet card stays on the page so a cleared item is not mistaken for one we forgot. The new fact this week is the empty console, not a new error.</p>
+      <div class="findings">
+
+        <article class="finding degraded">
+          <div class="fhead">
+            <span class="fid">F1</span>
+            <span class="chip sev-degraded">Degraded</span>
+            <span class="chip">Idle since 31 Aug</span>
+            <span class="chip">110 days &#183; 0 calls</span>
+          </div>
+          <p>AI voice has not placed a call since the 31 Aug blast. This week is a clean zero, not a new failure. WebRTC completions are live for 7 other tenants and 0 here.</p>
+          <div class="fix"><b>Account manager.</b> Ask whether AI voice is still wanted. One test call is the check. If it is not wanted, stop carrying the August connect rate as a live incident.</div>
+          <p class="evidence">webrtc_call_completed 7d this tenant n=0, all tenants 41525 / 7 &#183; webrtc_call_initiated 0 / 38887 / 7 &#183; webrtc_call_placed 0 / 1 / 1 &#183; webrtc_call_failed 0 all tenants &#183; webrtc_call_rejected 0 here, 301 / 2 elsewhere &#183; call_completed 0 all tenants &#183; ledger last AI completions 2026-08-31</p>
+        </article>
+
+        <article class="finding degraded">
+          <div class="fhead">
+            <span class="fid">F21</span>
+            <span class="chip sev-degraded">Degraded</span>
+            <span class="chip">Quiet since 2 Nov</span>
+            <span class="chip">47 days &#183; 0 deletes</span>
+          </div>
+          <p>On 2 Nov a super-admin unassign kept going after DELETE inbound-phone-numbers/by-phone returned 404 route not found, 14 numbers in one 40-second burst. It did not repeat. No phone-number URL, no DELETE, warn count 0. Phone numbers stay off this page.</p>
+          <div class="fix"><b>Platform.</b> Fix or stop that DELETE when the route is still missing. No new attempt this week to reproduce. <b>Account manager.</b> Confirm the November release only if the customer asks.</div>
+          <p class="evidence">Loki [7d] detected_level warn|error n=0 &#183; phone-numbers url n=0 &#183; DELETE n=0 &#183; statusCode 404 n=0 &#183; ledger last burst 2026-11-02T16:30Z</p>
+        </article>
+
+        <article class="finding degraded">
+          <div class="fhead">
+            <span class="fid">F2</span>
+            <span class="chip sev-degraded">Degraded</span>
+            <span class="chip">Idle since 6 Sep</span>
+            <span class="chip">104 days &#183; 0 deletes</span>
+          </div>
+          <p>DELETE /proxy/audio-files returned HTTP 500 once on 6 Sep. This week the console did not open prompts and did not delete anything. HTTP 500 count is 0. A quiet week is not a repair.</p>
+          <div class="fix"><b>Platform.</b> Reproduce the delete only if they edit prompts.</div>
+          <p class="evidence">prompts url n=0 &#183; audio url n=0 &#183; statusCode 500 n=0 &#183; ledger last 500 2026-09-06</p>
+        </article>
+
+        <article class="finding degraded">
+          <div class="fhead">
+            <span class="fid">F12</span>
+            <span class="chip sev-degraded">Degraded</span>
+            <span class="chip">Quiet since 21 Sep</span>
+            <span class="chip">89 days &#183; 0 requests</span>
+          </div>
+          <p>GET /phone-numbers/inbound-config returned HTTP 502 on 21 Sep. The path was not requested. HTTP 502 count is 0.</p>
+          <div class="fix"><b>Platform.</b> Reproduce only if they open inbound numbers.</div>
+          <p class="evidence">Loki statusCode 502 n=0 &#183; inbound-config url n=0 &#183; ledger last 502 2026-09-21</p>
+        </article>
+
+        <article class="finding degraded">
+          <div class="fhead">
+            <span class="fid">F10</span>
+            <span class="chip sev-degraded">Degraded</span>
+            <span class="chip resolved">Resolved 8 Sep</span>
+            <span class="chip">0 webhook 500s</span>
+          </div>
+          <p>The 7 Sep storm on /webhooks/core/static-completed stayed at 0. No factory completion event fired for any tenant, so there was no new run to fail.</p>
+          <div class="fix"><b>Platform.</b> No action.</div>
+          <p class="evidence">static-completed url n=0 &#183; statusCode 500 n=0 &#183; batch_completed 0 all tenants &#183; resolved 2026-09-08</p>
+        </article>
+
+        <article class="finding friction">
+          <div class="fhead">
+            <span class="fid">F11</span>
+            <span class="chip sev-friction">Friction</span>
+            <span class="chip live">Open</span>
+            <span class="chip">97 days &#183; no completion webhook</span>
+          </div>
+          <p>Sunday 13 Sep job 945042c9 still has no completion webhook: 9,054 recipients, 4,832 dequeued, 0 batches closed. Nobody opened the job this week. <span class="mono">batch_completed</span> is 0 for every tenant, so a missing webhook and a dark event look the same. Credit settlement is also 0 for every tenant across 30 days. That is not a leak.</p>
+          <div class="fix"><b>Account manager.</b> Ask if 945042c9 should still run. <b>Billing.</b> Reconcile the 13 Sep dequeue against the ledger, not against this week&#8217;s events.</div>
+          <p class="evidence">batch_completed 7d n=0 all tenants &#183; credit_settled 30d baseline rows=0 &#183; bulk-dispatch-jobs url n=0 &#183; ledger job still open since 2026-09-13</p>
+        </article>
+
+        <article class="finding friction">
+          <div class="fhead">
+            <span class="fid">F7</span>
+            <span class="chip sev-friction">Friction</span>
+            <span class="chip live">Active</span>
+            <span class="chip">111 days unused</span>
+          </div>
+          <p>No automation has ever completed for this tenant, and none was triggered this week. Nobody opened automations, schedules, phone numbers, or messaging connections. A zero send is unused, not a proven messaging outage.</p>
+          <div class="fix"><b>Account manager.</b> Offer WhatsApp or SMS only if outbound is still the plan. Do not file a messaging outage from a zero.</div>
+          <p class="evidence">automation_execution_triggered 0 all tenants &#183; automation_action_completed 0 all tenants &#183; messages_dispatched 0 all tenants &#183; automations url n=0 &#183; messages url n=0</p>
+        </article>
+
+        <article class="finding friction">
+          <div class="fhead">
+            <span class="fid">F5</span>
+            <span class="chip sev-friction">Friction</span>
+            <span class="chip">Not measurable here</span>
+            <span class="chip">0 dead clicks</span>
+          </div>
+          <p>Dead clicks and rage clicks are being captured for other tenants and were not captured here, because nobody loaded a page on this tenant. Last week&#8217;s 4.2 second switcher stop already failed to test a feature page. This week there is no session at all.</p>
+          <div class="fix"><b>Account manager.</b> Do not close this. It needs a session that actually uses a page.</div>
+          <p class="evidence">$dead_click this tenant 0, all tenants 1995 / 25 &#183; $rageclick 0 / 456 / 14 &#183; $pageview this tenant 0</p>
+        </article>
+
+        <article class="finding friction">
+          <div class="fhead">
+            <span class="fid">F14</span>
+            <span class="chip sev-friction">Friction</span>
+            <span class="chip">Quiet since 6 Oct</span>
+            <span class="chip">74 days &#183; 0 requests</span>
+          </div>
+          <p>Agency screens returned HTTP 403 on 2 Oct and again on 6 Oct. They were not opened this week. No HTTP 403. Feature-gate events are 0 here and live elsewhere. Absence is not a decision to decline the feature.</p>
+          <div class="fix"><b>Platform.</b> Grant it or hide it if they open agency again.</div>
+          <p class="evidence">agency url n=0 &#183; statusCode 403 n=0 &#183; feature_gate_unavailable this tenant 0, all tenants 8 / 3 &#183; ledger last 403 2026-10-06</p>
+        </article>
+
+        <article class="finding friction">
+          <div class="fhead">
+            <span class="fid">F17</span>
+            <span class="chip sev-friction">Friction</span>
+            <span class="chip">Quiet since 5 Oct</span>
+            <span class="chip">75 days</span>
+          </div>
+          <p>On 5 Oct the console looked up a call and two messages this account does not have. Those ids were not requested. There was no call list this week either.</p>
+          <div class="fix"><b>Account manager.</b> Ask only if the customer raises those ids.</div>
+          <p class="evidence">calls url n=0 &#183; statusCode 404 n=0 &#183; ledger ids not in this week&#8217;s urls &#183; last request 2026-10-05</p>
+        </article>
+
+        <article class="finding friction">
+          <div class="fhead">
+            <span class="fid">F20</span>
+            <span class="chip sev-friction">Friction</span>
+            <span class="chip">Quiet since 12 Oct</span>
+            <span class="chip">68 days &#183; 0 searches</span>
+          </div>
+          <p>On 12 Oct a call search sent as a batch id returned HTTP 400. No search this week. HTTP 400 count is 0. That is not a fix, and it is not a new search. The lookup value stays off this page.</p>
+          <div class="fix"><b>Platform.</b> Return an empty result instead of fanning the lookup out. <b>Account manager.</b> Ask only if they report search.</div>
+          <p class="evidence">statusCode 400 n=0 &#183; calls url n=0 &#183; ledger last 400 2026-10-12</p>
+        </article>
+
+        <article class="finding friction">
+          <div class="fhead">
+            <span class="fid">F4</span>
+            <span class="chip sev-friction">Friction</span>
+            <span class="chip resolved">Resolved 6 Sep</span>
+            <span class="chip">0 uploads</span>
+          </div>
+          <p>The 5 Sep contact-list failures stayed resolved. Nobody listed or uploaded a contact list this week.</p>
+          <div class="fix"><b>Support.</b> No action unless they upload.</div>
+          <p class="evidence">contact-lists url n=0 &#183; no POST &#183; resolved 2026-09-06</p>
+        </article>
+
+        <article class="finding verify">
+          <div class="fhead">
+            <span class="fid">F18</span>
+            <span class="chip sev-verify">Verify</span>
+            <span class="chip live">Open</span>
+            <span class="chip">20,000 granted 7 Oct &#183; 73 days</span>
+          </div>
+          <p>The 7 Oct top-up of 20,000 credits still has no settlement event after it. This week no tenant reserved, released, settled, or topped up credits. The 30-day baseline for <span class="mono">credit_settled</span> returned no rows at all. Nobody opened the credits page. Do not tell them credit is leaking.</p>
+          <div class="fix"><b>Billing.</b> Confirm the grant is still the balance they expect. <b>Account manager.</b> Ask what the balance is for, since voice and the factory are both idle.</div>
+          <p class="evidence">credit_reserved 0 &#183; credit_released 0 &#183; credit_settled 0 &#183; credit_topup 0, all tenants, 7d &#183; credit_settled 30d baseline rows=0 &#183; credits url n=0 &#183; ledger top-up 2026-10-07T05:45:02Z &#183; ledger last settlement day 2026-10-09, outside the 30-day span</p>
+        </article>
+
+        <article class="finding verify">
+          <div class="fhead">
+            <span class="fid">F23</span>
+            <span class="chip sev-verify">Verify</span>
+            <span class="chip live">Active</span>
+            <span class="chip">4 other keys share the name</span>
+          </div>
+          <p>The display-name token still matches four other group keys, including one created 4 Dec. Their traffic is excluded from every number above. This tenant&#8217;s Default and Vijayawada accounts are not the accounts on those keys. WebRTC rejections in the project this week are 0 on this tenant. Do not brief another key&#8217;s calls as this account. That the keys are one customer is an inference, not a measurement. Other display names and volumes stay in the ledger.</p>
+          <div class="fix"><b>Platform.</b> Confirm the extra keys, especially the 4 Dec key, are not this dedicated tenant.</div>
+          <p class="evidence">groups name token re-read 2026-12-19: same 4 other tenant keys, no fifth &#183; webrtc_call_rejected this tenant n=0 &#183; $group_1 Default and Vijayawada n=0 this week &#183; volumes kept in the ledger, not in this page</p>
+        </article>
+
+        <article class="finding verify">
+          <div class="fhead">
+            <span class="fid">F22</span>
+            <span class="chip sev-verify">Verify</span>
+            <span class="chip">Not retested</span>
+            <span class="chip">last visit 9 Dec &#183; 10 days</span>
+          </div>
+          <p>Last week the dedicated-host visit was grouped, with under a second of stamp lag on the way in and the way out. This week there is no visit, so the lag was not retested. A URL search for this tenant id returned 0 events. The white-label host had 34 pageviews across 2 tenants and 0 here, so the 10 Nov sign-in gap is still open.</p>
+          <div class="fix"><b>Analytics.</b> Group the events on both sides of an organization switch. The next real session is the retest.</div>
+          <p class="evidence">$group_0 this tenant 7d n=0 &#183; URL containing tenant id n=0 &#183; dedicated host pageviews 84 / 4 tenants, this tenant 0 &#183; white-label host pageviews 34 / 2 tenants, this tenant 0 &#183; ledger last retest 2026-12-09T07:34Z</p>
+        </article>
+
+        <article class="finding verify">
+          <div class="fhead">
+            <span class="fid">F15</span>
+            <span class="chip sev-verify">Verify</span>
+            <span class="chip">Quiet this week</span>
+            <span class="chip">last seen 1 Dec &#183; 18 days</span>
+          </div>
+          <p>The Vijayawada account id produced 0 events on any tenant. The short visits that grouped it under other tenants, last on 1 Dec, did not return. The historical question, whether that id was reused or re-parented, is not cleared. Loki saw 0 lines for that account id.</p>
+          <div class="fix"><b>Platform.</b> The re-parent question stays open. There is no new session on that account id to inspect.</div>
+          <p class="evidence">$group_1 db5c9cfe 7d n=0 any tenant &#183; Loki accountId db5c9cfe n=0 &#183; ledger last sustained visit 2026-12-01T04:37Z</p>
+        </article>
+
+        <article class="finding verify">
+          <div class="fhead">
+            <span class="fid">F6</span>
+            <span class="chip sev-verify">Verify</span>
+            <span class="chip">Idle since 31 Aug</span>
+            <span class="chip">110 days &#183; 0 transcripts</span>
+          </div>
+          <p>No transcript was graded. The August gap, a polite agent that was not closing, cannot be refreshed. Dialer analysis ran for other tenants and not for this one.</p>
+          <div class="fix"><b>Account manager.</b> Review prompts only if AI voice comes back.</div>
+          <p class="evidence">call_analyzed 0 all tenants &#183; dialer_call_analyzed 443 / 6, this tenant 0 &#183; $ai_generation 0 all tenants &#183; ledger last score 2026-08-31</p>
+        </article>
+
+        <article class="finding verify">
+          <div class="fhead">
+            <span class="fid">F3</span>
+            <span class="chip sev-verify">Verify</span>
+            <span class="chip">No factory run</span>
+            <span class="chip">since 13 Sep &#183; 97 days</span>
+          </div>
+          <p>Static batch rows from September are still unbucketed on the ledger, and this week did not rerun the factory. Nobody peeked at static calls.</p>
+          <div class="fix"><b>Analytics.</b> Add the busy field before the next factory run. Nothing to recount until then.</div>
+          <p class="evidence">batch_completed 0 all tenants &#183; static-calls url n=0 &#183; ledger last factory day 2026-09-13</p>
+        </article>
+
+        <article class="finding verify">
+          <div class="fhead">
+            <span class="fid">F13</span>
+            <span class="chip sev-verify">Verify</span>
+            <span class="chip">Not repeated</span>
+            <span class="chip">0 originators this week</span>
+          </div>
+          <p>20 Oct had two console headers on Default, in back-to-back hours. This week there is no originator at all. The October pair is not cleared by an empty week.</p>
+          <div class="fix"><b>Platform.</b> Leave 20 Oct open. No header to compare.</div>
+          <p class="evidence">Loki originator n=0 for this tenant &#183; magickvoice-customer-ui n=0 &#183; samarthya-customer-ui n=0 &#183; samarthya-analytics n=0 &#183; magick-analytics n=0 &#183; ledger pair 2026-10-20</p>
+        </article>
+
+        <article class="finding verify">
+          <div class="fhead">
+            <span class="fid">F8</span>
+            <span class="chip sev-verify">Verify</span>
+            <span class="chip">Quiet since 22 Sep</span>
+            <span class="chip">88 days &#183; 0 warnings</span>
+          </div>
+          <p>BYOC warnings from the customer UI last fired on 22 Sep. No BYOC component this week, and phone numbers were not opened.</p>
+          <div class="fix"><b>Platform.</b> Confirm Default BYOC only if a warning returns.</div>
+          <p class="evidence">detected_level warn n=0 &#183; byoc component n=0 &#183; phone-numbers url n=0 &#183; ledger last warning 2026-09-22</p>
+        </article>
+
+        <article class="finding verify">
+          <div class="fhead">
+            <span class="fid">F19</span>
+            <span class="chip sev-verify">Verify</span>
+            <span class="chip resolved">Resolved 31 Oct</span>
+            <span class="chip">stream live</span>
+          </div>
+          <p>The platform-wide product-event outage stayed over. Autocapture, pageviews, and WebRTC events are flowing for other tenants. This tenant&#8217;s group is empty this week. That emptiness matches the empty server log, so it is not a grouping miss on a visit that happened.</p>
+          <div class="fix"><b>Analytics.</b> No action on the October outage.</div>
+          <p class="evidence">$autocapture 7d 76301 / 33 tenants &#183; this tenant any_event n=0 &#183; URL containing tenant id n=0 &#183; Loki tenant lines n=0 &#183; resolved 2026-10-31</p>
+        </article>
+
+        <article class="finding noise">
+          <div class="fhead">
+            <span class="fid">F9</span>
+            <span class="chip sev-noise">Noise</span>
+            <span class="chip">Quiet since 6 Oct</span>
+            <span class="chip">0 api_error</span>
+          </div>
+          <p>Job and admin 404s used to be logged as <span class="mono">api_error</span>. The event is live for other tenants and 0 here. The access log has no line, so there is no 404 to count.</p>
+          <div class="fix"><b>Support.</b> Only if a job is reported missing.</div>
+          <p class="evidence">api_error this tenant 0, all tenants 6418 / 14 &#183; Loki statusCode 404 n=0 &#183; ledger last api_error 2026-10-06</p>
+        </article>
+
+        <article class="finding noise">
+          <div class="fhead">
+            <span class="fid">F16</span>
+            <span class="chip sev-noise">Noise</span>
+            <span class="chip">Reader did not run</span>
+            <span class="chip">429 last fired 27 Sep</span>
+          </div>
+          <p>The analytics reader that pages historical static calls did not show up. HTTP 429 count is 0. The September rate limit was not retested, because there was no historical read.</p>
+          <div class="fix"><b>Analytics.</b> Keep page size 100 before the next historical read.</div>
+          <p class="evidence">originator samarthya-analytics n=0 &#183; magick-analytics n=0 &#183; statusCode 429 n=0 &#183; ledger last 429 2026-09-27</p>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="s05">
+      <div class="sec-head">
+        <h2>05 &#183; Error surface</h2>
+      </div>
+      <p class="prose">There is no error cluster, and there is no request cluster either. Loki warnings 0, errors 0, on both dedicated services, because this tenant produced 0 lines. Platform status mix is empty. Console <span class="mono">api_error</span> is 0 here and 6,418 across 14 other tenants, so the event is on and this tenant did not hit it.</p>
+      <p class="prose">The name token was searched on both dedicated services and matched 0 lines. Shared production MagickVoice services also matched 0 lines for this tenant id. Last week&#8217;s selector still works: the same platform query ending 12 Dec 05:40 UTC returned the known 16 info lines, and the orchestrator query returned the known 18.</p>
+      <div class="panel">
+        <h3>What was not opened</h3>
+        <p class="sub">No path was requested. Last week the home shell peeked at lists with limit 1. This week even that peek is absent.</p>
+        <table>
+          <thead>
+            <tr><th>Surface</th><th>This week</th><th class="n">Lines</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Home shell lists</td><td>not requested</td><td class="n">0</td></tr>
+            <tr><td>Automations and schedules</td><td>not requested</td><td class="n">0</td></tr>
+            <tr><td>Phone numbers and inbound config</td><td>not requested</td><td class="n">0</td></tr>
+            <tr><td>Agency, WebRTC, audio, webhooks</td><td>not requested</td><td class="n">0</td></tr>
+            <tr><td>Credits and rate card</td><td>not requested</td><td class="n">0</td></tr>
+            <tr><td>Analytics reader</td><td>did not run</td><td class="n">0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="prose">The edges that failed in September were not exercised. The edges that succeeded last week were not exercised either. A clean error count on an empty log is not a reliability win.</p>
+    </section>
+
+    <section id="s06">
+      <div class="sec-head">
+        <h2>06 &#183; Timeline</h2>
+      </div>
+      <p class="prose">This week&#8217;s server picture is empty. The earlier rows are the running ledger, which is the only place the history survives. Logs and events for this window both start 12 Dec 05:35 UTC.</p>
+      <ol class="tl">
+        <li>
+          <div class="tldate">29 Aug</div>
+          <div class="tldotwrap"><div class="tldot accent"></div></div>
+          <div>Vijayawada account created. The tenant and the Default account follow on 30 Aug.</div>
+        </li>
+        <li>
+          <div class="tldate">31 Aug</div>
+          <div class="tldotwrap"><div class="tldot serious"></div></div>
+          <div>Last AI voice. Two campaigns, connect about 18.5%, 510 calls never connected. Then it stops. F1.</div>
+        </li>
+        <li>
+          <div class="tldate">2&#8211;12 Sep</div>
+          <div class="tldotwrap"><div class="tldot warn"></div></div>
+          <div>Static-call factory. Last <span class="mono">batch_completed</span> on 10 Sep. A Saturday job closes after the 12 Sep report cut.</div>
+        </li>
+        <li>
+          <div class="tldate">13 Sep</div>
+          <div class="tldotwrap"><div class="tldot serious"></div></div>
+          <div>Job 945042c9 launches, 9,054 recipients, retry off. 4,832 dequeued. 0 batches close. F11 starts. Still open.</div>
+        </li>
+        <li>
+          <div class="tldate">21 Sep</div>
+          <div class="tldotwrap"><div class="tldot serious"></div></div>
+          <div>Heaviest early console day. Inbound-config HTTP 502. F12. Not requested since.</div>
+        </li>
+        <li>
+          <div class="tldate">7 Oct</div>
+          <div class="tldotwrap"><div class="tldot accent"></div></div>
+          <div>20,000 credits topped up at 05:45 UTC. No settlement event after it. F18. Not a leak: settlement events later go dark for every tenant.</div>
+        </li>
+        <li>
+          <div class="tldate">2 Nov</div>
+          <div class="tldotwrap"><div class="tldot serious"></div></div>
+          <div>Super-admin unassigns 14 numbers. Each cleanup DELETE returns 404 and the unassign continues. F21. Not repeated through this week.</div>
+        </li>
+        <li>
+          <div class="tldate">10 Nov</div>
+          <div class="tldotwrap"><div class="tldot warn"></div></div>
+          <div>One sign-in on the white-label host. Login succeeds, the Default shell loads, they leave 16 seconds after the group stamp. Six of nine product events in that session have no tenant. F22. Not repeated on that host this week.</div>
+        </li>
+        <li>
+          <div class="tldate">18 Nov&#8211;1 Dec</div>
+          <div class="tldotwrap"><div class="tldot warn"></div></div>
+          <div>Vijayawada account id shows up in short visits grouped under other tenants. Last one is 1 Dec, on the documents page. F15. Zero events on that id this week.</div>
+        </li>
+        <li>
+          <div class="tldate">4 Dec</div>
+          <div class="tldotwrap"><div class="tldot accent"></div></div>
+          <div>A fourth group key matching the name token is created. Its traffic stays excluded. F23. No fifth key this week.</div>
+        </li>
+        <li>
+          <div class="tldate">9 Dec</div>
+          <div class="tldotwrap"><div class="tldot good"></div></div>
+          <div>07:34 UTC. One person selects this tenant in the organization switcher on the dedicated host, Chrome on Mac. The shell loads 16 successful reads. They click away 4.2 seconds later. That visit is in the prior seven days, not in this window.</div>
+        </li>
+        <li>
+          <div class="tldate">12&#8211;19 Dec</div>
+          <div class="tldotwrap"><div class="tldot warn"></div></div>
+          <div>No product events on this tenant, no URL carrying this tenant id, and no Loki lines, through 19 Dec 05:35 UTC. Other tenants kept using the dedicated host and the dedicated servers.</div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="s07">
+      <div class="sec-head">
+        <h2>07 &#183; Adoption and friction</h2>
+      </div>
+      <p class="prose">This week is an absent row, read as zero. Seat count did not grow. Last week&#8217;s one person did not return. There is no page to fight, because there is no pageview.</p>
+      <div class="panel">
+        <table>
+          <thead>
+            <tr><th>Measure</th><th class="n">Last 7 days</th><th class="n">Prior 7 days</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Any product event</td><td class="n">0</td><td class="n">11</td></tr>
+            <tr><td>WebRTC calls completed</td><td class="n">0</td><td class="n">0</td></tr>
+            <tr><td>Talk minutes</td><td class="n">0</td><td class="n">0</td></tr>
+            <tr><td>Grouped pageviews</td><td class="n">0</td><td class="n">1</td></tr>
+            <tr><td>Persons with a pageview</td><td class="n">0</td><td class="n">1</td></tr>
+            <tr><td>Console API errors</td><td class="n">0</td><td class="n">0</td></tr>
+            <tr><td>Automation triggers</td><td class="n">0</td><td class="n">0</td></tr>
+            <tr><td>Automation failures</td><td class="n">0</td><td class="n">0</td></tr>
+            <tr><td>Dead clicks</td><td class="n">0</td><td class="n">0</td></tr>
+            <tr><td>Rage clicks</td><td class="n">0</td><td class="n">0</td></tr>
+            <tr><td>Platform server lines</td><td class="n">0</td><td class="n">16</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="prose">Dead clicks are concentrated nowhere, because there are none. Elsewhere, <span class="mono">$dead_click</span> is 1,995 across 25 tenants and <span class="mono">$rageclick</span> is 456 across 14. Feature gating is the same shape: <span class="mono">feature_gate_unavailable</span> is 8 across 3 tenants and 0 here, and there is no access-log HTTP 403. They did not open a screen the product then refused. They did not open a screen.</p>
+      <p class="prose">Host check, so a quiet tenant is not confused with a down host. <span class="mono">dedicated.app.magickvoice.com</span> has 84 pageviews across 4 tenants and 0 here. The white-label host has 34 pageviews across 2 tenants and 0 here. The shared app host has 229 pageviews across 12 tenants and 0 here.</p>
+    </section>
+
+    <section id="s08">
+      <div class="sec-head">
+        <h2>08 &#183; Recommendation</h2>
+      </div>
+      <div class="recs">
+        <div class="rec">
+          <div class="rn">01</div>
+          <div>
+            <div>Ask if this dedicated tenant is still part of the renewal. Voice has been idle 110 days. Last week the only console activity was a 4.2 second pass through the organization switcher. This week the console, the servers, and the product events are all silent for this tenant.</div>
+            <div class="owner">Account manager &#183; if they still want voice, one test call will show up in WebRTC events</div>
+          </div>
+        </div>
+        <div class="rec">
+          <div class="rn">02</div>
+          <div>
+            <div>Decide what to do with job 945042c9 and with the 20,000 credits from 7 Oct. The job has had no completion webhook for 97 days. The grant has no settlement event after it. Neither fact is a leak: those events are dark for every tenant.</div>
+            <div class="owner">Account manager asks if the job should still run &#183; Billing reconciles the 13 Sep dequeue and confirms the grant</div>
+          </div>
+        </div>
+        <div class="rec">
+          <div class="rn">03</div>
+          <div>
+            <div>Keep the other group keys that share the name token out of this account. Their calls, including this week&#8217;s WebRTC rejections, are not this tenant.</div>
+            <div class="owner">Platform &#183; confirm the 4 Dec key is not this dedicated tenant</div>
+          </div>
+        </div>
+        <div class="rec">
+          <div class="rn">04</div>
+          <div>
+            <div>Leave the Vijayawada re-parent question open. The id was quiet this week. The historical visits under other tenants are not explained by a zero.</div>
+            <div class="owner">Platform</div>
+          </div>
+        </div>
+        <div class="rec">
+          <div class="rn">05</div>
+          <div>
+            <div>Do not brief this empty week as a tracking outage. The tenant filter, the URL search, and the server log agree. The stamp-lag finding from 9 Dec was not retested, because nobody arrived.</div>
+            <div class="owner">Analytics &#183; group both sides of an organization switch on the next real session &#183; the 10 Nov white-label sign-in was not retested</div>
+          </div>
+        </div>
+        <div class="rec">
+          <div class="rn">06</div>
+          <div>
+            <div>Leave the September HTTP 500 and HTTP 502, and the November unassign DELETE, closed unless someone opens prompts, inbound numbers, or runs that cleanup again. This week nobody touched them.</div>
+            <div class="owner">Platform</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="s09">
+      <div class="sec-head">
+        <h2>09 &#183; Method</h2>
+      </div>
+      <ul class="method">
+        <li>Customer data window, both sources: 2026-12-12 05:35:00 UTC through 2026-12-19 05:35:00 UTC. PostHog <span class="mono">now()</span> was 2026-12-19T05:35:00Z. Loki range and instant queries use the same seven days. Loki retention is 31 days, so this window sits inside it. Logs and events cover the same span.</li>
+        <li>Identity was already on the ledger. The event inventory returned nothing under the stored id, so the groups table was re-read. Tenant <span class="mono">474a3882-b176-4135-95a6-059d7c1061f7</span>, created 2026-08-30T03:02:31Z, 111 days on the platform. Accounts: Default <span class="mono">2561527b-9386-42c2-b579-ada5e292bced</span>, Vijayawada <span class="mono">db5c9cfe-5ad5-4836-98c4-c84a111a84d6</span>. No new account id on this tenant. The name token still matches four other tenant keys. Those keys are excluded.</li>
+        <li>PostHog filter is <span class="mono">$group_0</span> for the tenant. The 30-day <span class="mono">credit_settled</span> query is a baseline, not this customer&#8217;s usage. It returned 0 rows for every tenant. The ledger&#8217;s last settlement day remains 2026-10-09, which is outside that span. Governed metric catalog: no saved metrics, so every count here is noncanonical.</li>
+        <li>Loki stream is the dedicated pair: <span class="mono">MagickVoice-Platform-Dedicated</span> in production, and <span class="mono">MagickVoice-Orchestrator-Dedicated</span> in the dedicated environment. Level mix for this tenant: platform 0, orchestrator 0, warn 0, error 0. Unfiltered dedicated volume is recorded only as a liveness check: platform 152,884 lines, orchestrator 357,786 lines. p95 and mean are not computed. The denominator is 0.</li>
+        <li>Prometheus was checked once, at about 2026-12-19 05:35 UTC, on grafanacloud-prom: <span class="mono">count by (__name__) ({tenant=~&quot;.+&quot;})</span> returned empty. No metric carries a tenant label. This week&#8217;s platform verdict is from Loki, not from last week&#8217;s HTTP 200s.</li>
+        <li>Days with no rows are padded to zero in the charts and in the appendix. This week every day is zero. The prior-week comparison is the 9 Dec switcher visit.</li>
+        <li>What the numbers cannot tell you. A zero on WebRTC is non-use, because other tenants completed 41,525 calls. A zero on <span class="mono">call_completed</span>, <span class="mono">call_analyzed</span>, automations, <span class="mono">messages_dispatched</span>, credits, <span class="mono">batch_completed</span>, and <span class="mono">$ai_generation</span> is an instrumentation gap: those names are 0 for every tenant, so a broken feature and an unused feature look identical. An empty access log cannot prove the console would have succeeded if someone had opened it. The credit balance is not in the log. Model scores, when they exist, are a model grading its own transcripts. Other keys that share the name token are excluded, and their volumes are not on this page.</li>
+      </ul>
+      <details class="appendix">
+        <summary>Daily table, the chart&#8217;s numbers</summary>
+        <table>
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th class="n">WebRTC completed</th>
+              <th class="n">Grouped pageviews</th>
+              <th class="n">Platform lines</th>
+              <th class="n">Orchestrator lines</th>
+              <th class="n">HTTP 200</th>
+              <th class="n">HTTP 4xx</th>
+              <th class="n">HTTP 5xx</th>
+            </tr>
+          </thead>
+          <tbody id="dailyBody"></tbody>
+        </table>
+        <p class="sub">Sat 12 is from 05:35 UTC. Sat 19 ends at 05:35 UTC. Every cell is zero.</p>
+      </details>
+    </section>
+  </div>
+  <script>
+    (function () {
+      var DAYS = [
+        { label: "Sat 12", calls: 0, pageviews: 0, platform: 0, orch: 0, http200: 0, http4xx: 0, http5xx: 0 },
+        { label: "Sun 13", calls: 0, pageviews: 0, platform: 0, orch: 0, http200: 0, http4xx: 0, http5xx: 0 },
+        { label: "Mon 14", calls: 0, pageviews: 0, platform: 0, orch: 0, http200: 0, http4xx: 0, http5xx: 0 },
+        { label: "Tue 15", calls: 0, pageviews: 0, platform: 0, orch: 0, http200: 0, http4xx: 0, http5xx: 0 },
+        { label: "Wed 16", calls: 0, pageviews: 0, platform: 0, orch: 0, http200: 0, http4xx: 0, http5xx: 0 },
+        { label: "Thu 17", calls: 0, pageviews: 0, platform: 0, orch: 0, http200: 0, http4xx: 0, http5xx: 0 },
+        { label: "Fri 18", calls: 0, pageviews: 0, platform: 0, orch: 0, http200: 0, http4xx: 0, http5xx: 0 },
+        { label: "Sat 19", calls: 0, pageviews: 0, platform: 0, orch: 0, http200: 0, http4xx: 0, http5xx: 0 }
+      ];
+
+      function css(name) {
+        return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      }
+      function svgEl(n, a) {
+        var e = document.createElementNS("http://www.w3.org/2000/svg", n);
+        for (var k in a) e.setAttribute(k, a[k]);
+        return e;
+      }
+      function roundTop(x, y, w, h, r) {
+        if (h <= 0 || w <= 0) return "";
+        var rr = Math.min(r, w / 2, h / 2);
+        return "M" + x + "," + (y + h) +
+          " V" + (y + rr) +
+          " Q" + x + "," + y + " " + (x + rr) + "," + y +
+          " H" + (x + w - rr) +
+          " Q" + (x + w) + "," + y + " " + (x + w) + "," + (y + rr) +
+          " V" + (y + h) + " Z";
+      }
+
+      function drawZeroChart(svgId, tipId, field, seriesName, height) {
+        var svg = document.getElementById(svgId);
+        var tip = document.getElementById(tipId);
+        while (svg.firstChild) svg.removeChild(svg.firstChild);
+        var W = 1040, H = height, L = 36, R = 16, T = 16, B = 32;
+        var innerW = W - L - R, innerH = H - T - B;
+        var n = DAYS.length, groupW = innerW / n;
+        var ink3 = css("--ink-3") || "#7f8a87";
+        var grid = css("--grid") || "#e8ebe9";
+        var blue = css("--cat-blue") || "#2a78d6";
+        for (var g = 0; g <= 2; g++) {
+          var gy = T + innerH - (innerH * g / 2);
+          svg.appendChild(svgEl("line", { x1: L, x2: W - R, y1: gy, y2: gy, stroke: grid, "stroke-width": 1 }));
+          var tx = svgEl("text", { x: L - 6, y: gy + 4, "text-anchor": "end", fill: ink3, "font-size": 11, "font-family": "ui-monospace, SFMono-Regular, Menlo, monospace" });
+          tx.textContent = String(g);
+          svg.appendChild(tx);
+        }
+        DAYS.forEach(function (row, i) {
+          var x = L + i * groupW + groupW / 2;
+          var base = T + innerH;
+          var p = svgEl("path", { d: roundTop(x - 10, base - 3, 20, 3, 2), fill: blue });
+          p.addEventListener("mousemove", function (ev) {
+            tip.style.display = "block";
+            tip.textContent = row.label + " | " + seriesName + " " + row[field];
+            var rect = svg.getBoundingClientRect();
+            tip.style.left = (ev.clientX - rect.left) + "px";
+            tip.style.top = (ev.clientY - rect.top) + "px";
+          });
+          p.addEventListener("mouseleave", function () { tip.style.display = "none"; });
+          svg.appendChild(p);
+          var lab = svgEl("text", { x: x, y: base - 8, "text-anchor": "middle", fill: ink3, "font-size": 11, "font-family": "ui-monospace, SFMono-Regular, Menlo, monospace" });
+          lab.textContent = String(row[field]);
+          svg.appendChild(lab);
+          var lx = svgEl("text", { x: x, y: H - 10, "text-anchor": "middle", fill: ink3, "font-size": 11, "font-family": "ui-monospace, SFMono-Regular, Menlo, monospace" });
+          lx.textContent = row.label;
+          svg.appendChild(lx);
+        });
+      }
+
+      function fillTable() {
+        var body = document.getElementById("dailyBody");
+        body.textContent = "";
+        DAYS.forEach(function (row) {
+          var tr = document.createElement("tr");
+          [row.label, row.calls, row.pageviews, row.platform, row.orch, row.http200, row.http4xx, row.http5xx].forEach(function (c, i) {
+            var td = document.createElement("td");
+            if (i) td.className = "n";
+            td.textContent = String(c);
+            tr.appendChild(td);
+          });
+          body.appendChild(tr);
+        });
+      }
+
+      function draw() {
+        drawZeroChart("chartCalls", "tipCalls", "calls", "WebRTC completed", 200);
+        drawZeroChart("chartHttp", "tipHttp", "platform", "platform lines", 240);
+      }
+
+      var btn = document.getElementById("themeBtn");
+      function applyTheme(t) {
+        if (t) document.documentElement.setAttribute("data-theme", t);
+        else document.documentElement.removeAttribute("data-theme");
+        requestAnimationFrame(draw);
+      }
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme");
+        if (cur === "dark") applyTheme("light");
+        else if (cur === "light") applyTheme(null);
+        else applyTheme(window.matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark");
+      });
+      window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function () {
+        if (!document.documentElement.getAttribute("data-theme")) draw();
+      });
+      fillTable();
+      draw();
+    })();
+  </script>
+</body>
+</html>
